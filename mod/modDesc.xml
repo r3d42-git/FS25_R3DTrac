@@ -1,0 +1,198 @@
+<?xml version='1.0' encoding='utf-8'?>
+<modDesc descVersion="105">
+  <author>R3D</author>
+  <version>1.0.0.0</version>
+  <title>
+    <en>R3D-trac</en>
+    <de>R3D-trac</de>
+  </title>
+  <description>
+    <en>Lizard R3D-trac with four engine options and six paint schemes. 178, 210, 235 or 320 hp. 65 km/h.</en>
+    <de>Lizard R3D-trac mit vier Motorvarianten und sechs Lackierungen. 178, 210, 235 oder 320 PS. 65 km/h.</de>
+  </description>
+  <iconFilename>mod_R3DTrac.dds</iconFilename>
+  <multiplayer supported="true" />
+  <storeItems>
+    <storeItem xmlFilename="r3dTrac.xml" />
+  </storeItems>
+  <l10n>
+    <text name="configuration_beacons">
+      <en>Rotating beacons</en>
+      <de>RUL</de>
+    </text>
+    <text name="configuration_nobeacon">
+      <en>No beacons</en>
+      <de>Ohne RUL</de>
+    </text>
+    <text name="configuration_Beacon1">
+      <en>Low-profile beacons</en>
+      <de>Niedrige RUL</de>
+    </text>
+    <text name="configuration_Beacon2">
+      <en>Low-profile beacons 2</en>
+      <de>Niedrige RUL 2</de>
+    </text>
+    <text name="configuration_Beacon3">
+      <en>Tall beacons</en>
+      <de>Hohe RUL</de>
+    </text>
+    <text name="configuration_strobes">
+      <en>LED strobes</en>
+      <de>LED-Blitzleuchten</de>
+    </text>
+    <text name="configuration_side">
+      <en>Fenders</en>
+      <de>Kotflügel</de>
+    </text>
+    <text name="configuration_grill">
+      <en>Grille</en>
+      <de>Kühlergrill</de>
+    </text>
+    <text name="configuration_both">
+      <en>Both</en>
+      <de>Beide</de>
+    </text>
+    <text name="configuration_valueWheelFloatation">
+      <en>Flotation tyres</en>
+      <de>Flotationsreifen</de>
+    </text>
+    <text name="fwPaint">
+      <en>Paint scheme</en>
+      <de>Lackierung</de>
+    </text>
+    <text name="r3dFront">
+      <en>Front equipment</en>
+      <de>Frontausstattung</de>
+    </text>
+    <text name="r3dRear">
+      <en>Rear ballast</en>
+      <de>Heckgewicht</de>
+    </text>
+    <text name="r3dLinkage">
+      <en>Three-point linkage</en>
+      <de>3-Punkt</de>
+    </text>
+    <text name="r3dNone">
+      <en>None</en>
+      <de>Ohne</de>
+    </text>
+    <text name="r3dKg500">
+      <en>500 kg</en>
+      <de>500 kg</de>
+    </text>
+    <text name="r3dKg1000">
+      <en>1,000 kg</en>
+      <de>1.000 kg</de>
+    </text>
+    <text name="r3dKg1500">
+      <en>1,500 kg</en>
+      <de>1.500 kg</de>
+    </text>
+    <text name="fwGreen">
+      <en>Light green / dark green</en>
+      <de>Hellgrün / Dunkelgrün</de>
+    </text>
+    <text name="fwThistle">
+      <en>Silver thistle</en>
+      <de>Silberdistel</de>
+    </text>
+    <text name="fwJet">
+      <en>Black</en>
+      <de>Schwarz</de>
+    </text>
+    <text name="fwCreamRed">
+      <en>Cream / red</en>
+      <de>Creme / Rot</de>
+    </text>
+    <text name="fwMunicipal">
+      <en>Municipal – orange / black</en>
+      <de>Kommunal – Orange / Schwarz</de>
+    </text>
+    <text name="fwBlue">
+      <en>Blue / white</en>
+      <de>Blau / Weiß</de>
+    </text>
+    <text name="input_R3D_FRONT_LOCK">
+      <en>R3D-trac – Front differential lock</en>
+      <de>R3D-trac – Vorderachssperre</de>
+    </text>
+    <text name="R3D_FRONT_LOCK_ON">
+      <en>Engage front differential lock</en>
+      <de>Vorderachssperre einschalten</de>
+    </text>
+    <text name="R3D_FRONT_LOCK_OFF">
+      <en>Disengage front differential lock</en>
+      <de>Vorderachssperre ausschalten</de>
+    </text>
+    <text name="input_R3D_REAR_LOCK">
+      <en>R3D-trac – Rear differential lock</en>
+      <de>R3D-trac – Hinterachssperre</de>
+    </text>
+    <text name="R3D_REAR_LOCK_ON">
+      <en>Engage rear differential lock</en>
+      <de>Hinterachssperre einschalten</de>
+    </text>
+    <text name="R3D_REAR_LOCK_OFF">
+      <en>Disengage rear differential lock</en>
+      <de>Hinterachssperre ausschalten</de>
+    </text>
+    <text name="input_R3D_4WD">
+      <en>R3D-trac – Four-wheel drive</en>
+      <de>R3D-trac – Allradantrieb</de>
+    </text>
+    <text name="R3D_4WD_AUTO">
+      <en>Enable automatic 4WD</en>
+      <de>Allradautomatik aktivieren</de>
+    </text>
+    <text name="R3D_4WD_ON">
+      <en>Engage permanent 4WD</en>
+      <de>Dauerallrad einschalten</de>
+    </text>
+    <text name="R3D_4WD_OFF">
+      <en>Disengage four-wheel drive</en>
+      <de>Allradantrieb ausschalten</de>
+    </text>
+    <text name="r3dSlowDown">
+      <en>Slow down to 15 km/h or less to lock the differentials</en>
+      <de>Zum Sperren auf höchstens 15 km/h abbremsen</de>
+    </text>
+    <text name="r3dUnlockFront">
+      <en>Release the front differential lock before changing drive mode</en>
+      <de>Vor dem Moduswechsel die Vorderachssperre lösen</de>
+    </text>
+    <text name="r3dDriveLoad">
+      <en>Load</en>
+      <de>Last</de>
+    </text>
+    <text name="r3dDriveSlip">
+      <en>Slip</en>
+      <de>Schlupf</de>
+    </text>
+  </l10n>
+  <specializations>
+    <specialization name="r3dWipe" className="R3DWipe" filename="R3DWipe.lua" />
+    <specialization name="r3dDrive" className="R3DDrive" filename="R3DDrive.lua" />
+  </specializations>
+  <vehicleTypes>
+    <type name="r3dRainTractor" parent="tractor" className="Vehicle" filename="$dataS/scripts/vehicles/Vehicle.lua">
+      <specialization name="r3dWipe" />
+      <specialization name="r3dDrive" />
+    </type>
+  </vehicleTypes>
+  <actions>
+    <action name="R3D_FRONT_LOCK" category="VEHICLE" />
+    <action name="R3D_REAR_LOCK" category="VEHICLE" />
+    <action name="R3D_4WD" category="VEHICLE" />
+  </actions>
+  <inputBinding>
+    <actionBinding action="R3D_FRONT_LOCK">
+      <binding device="KB_MOUSE_DEFAULT" input="KEY_rctrl KEY_KP_7" axisComponent="+" inputComponent="+" index="1" />
+    </actionBinding>
+    <actionBinding action="R3D_REAR_LOCK">
+      <binding device="KB_MOUSE_DEFAULT" input="KEY_rctrl KEY_KP_8" axisComponent="+" inputComponent="+" index="1" />
+    </actionBinding>
+    <actionBinding action="R3D_4WD">
+      <binding device="KB_MOUSE_DEFAULT" input="KEY_rctrl KEY_KP_9" axisComponent="+" inputComponent="+" index="1" />
+    </actionBinding>
+  </inputBinding>
+</modDesc>

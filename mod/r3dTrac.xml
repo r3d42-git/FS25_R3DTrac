@@ -1,0 +1,1641 @@
+<?xml version='1.0' encoding='utf-8'?>
+<vehicle xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="r3dRainTractor" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/vehicle.xsd">
+  <annotation>R3D-trac | R3D, GIANTS Software (LS22). OM366: Farming Dud's / Vassili_K98.</annotation>
+  <storeData>
+    <name>R3D-trac</name>
+    <specs>
+      <power>235</power>
+      <maxSpeed>65</maxSpeed>
+    </specs>
+    <functions>
+      <function>$l10n_function_tractor</function>
+    </functions>
+    <image>store_R3DTrac.dds</image>
+    <price>118500</price>
+    <lifetime>600</lifetime>
+    <rotation>0</rotation>
+    <brand>LIZARD</brand>
+    <category>tractorsM</category>
+    <shopTranslationOffset>0 -0.098 0</shopTranslationOffset>
+    <shopRotationOffset>-0.065 0 0</shopRotationOffset>
+  </storeData>
+  <base>
+    <typeDesc>$l10n_typeDesc_tractor</typeDesc>
+    <filename>r3dTrac.i3d</filename>
+    <sounds filename="sounds/OM_366.xml" volumeFactor="1.0" />
+    <size width="3.8" height="3.35" length="6" />
+    <components>
+      <component centerOfMass="0 0.8 -1.22" solverIterationCount="15" mass="3970" />
+      <component centerOfMass="0 0 0" solverIterationCount="30" mass="3800" />
+      <joint component1="1" component2="2" node="frontAxisJoint" rotLimit="0 0 10" rotLimitSpring="0 0 4000" rotLimitDamping="0 0 75" maxRotDriveForce="0 0 20" rotDriveRotation="0 0 0" rotDriveSpring="0 0 30" rotDriveDamping="0 0 20" breakable="false" />
+    </components>
+    <schemaOverlay attacherJointPosition="0 0" name="VEHICLE" />
+    <mapHotspot type="TRACTOR" />
+  </base>
+  <wheels>
+    <wheelConfigurations tireCategories="TRACTOR">
+      <tireCombination brand="TRELLEBORG" names="TM800 TM900 TM600" />
+      <tireCombination brand="MICHELIN" names="multibib axioBib agriBib2" />
+      <tireCombination brand="CONTINENTAL" names="tractorMaster tractor85" />
+      <tireCombination brand="MITAS" names="AC65 HC2000 SFT" />
+      <tireCombination brand="BKT" names="agrimaxForce agrimaxTeris" />
+      <tireCombination brand="VREDESTEIN" names="traxionXXL traxion65 traxion85" />
+      <tireCombination brand="NOKIAN" names="tractorKing TRI2 groundKing" />
+      <wheelConfiguration name="$l10n_configuration_valueDefault" price="0" saveId="DEFAULT" numDynamicConfigurations="1">
+        <wheels autoRotateBackSpeed="2.2">
+          <wheel isLeft="true" hasTireTracks="true" hasParticles="true" dimensions="540_65R34" rimOffset="0.042">
+            <physics rotSpeed="1" restLoad="2.3" repr="axisFrontLeft" driveNode="wheelFrontLeft" forcePointRatio="0.3" initialCompression="25" suspTravel="0.15" spring="54" damper="38" yOffset="0.02" damperCompressionHighSpeed="5.4" damperRelaxationHighSpeed="21" transRatio="1" />
+            <steering node="steeringBar" nodeMinTransX="0.12" nodeMaxTransX="-0.12" />
+          </wheel>
+          <wheel isLeft="false" hasTireTracks="true" hasParticles="true" dimensions="540_65R34" rimOffset="0.042">
+            <physics rotSpeed="1" restLoad="2.3" repr="axisFrontRight" driveNode="wheelFrontRight" forcePointRatio="0.3" initialCompression="25" suspTravel="0.15" spring="54" damper="38" yOffset="0.02" damperCompressionHighSpeed="5.4" damperRelaxationHighSpeed="21" transRatio="1" />
+          </wheel>
+          <wheel isLeft="true" hasTireTracks="true" hasParticles="true" dimensions="540_65R34" rimOffset="0.04">
+            <physics rotSpeed="1" restLoad="2.2" repr="wheelBackLeftAxis" driveNode="wheelBackLeft" forcePointRatio="0.3" initialCompression="25" suspTravel="0.25" spring="42" damper="40" frictionScale="2.5" yOffset="0.04" damperCompressionHighSpeed="5.4" damperRelaxationHighSpeed="21" />
+          </wheel>
+          <wheel isLeft="false" hasTireTracks="true" hasParticles="true" dimensions="540_65R34" rimOffset="0.04">
+            <physics rotSpeed="1" restLoad="2.2" repr="wheelBackRightAxis" driveNode="wheelBackRight" forcePointRatio="0.3" initialCompression="25" suspTravel="0.25" spring="42" damper="40" frictionScale="2.5" yOffset="0.04" damperCompressionHighSpeed="5.4" damperRelaxationHighSpeed="21" />
+          </wheel>
+        </wheels>
+        <foliageBendingModifier index="1" minX="-1.3" maxX="1.3" />
+        <foliageBendingModifier index="2" minX="-1.3" maxX="1.3" />
+      </wheelConfiguration>
+      <wheelConfiguration saveId="BROAD" price="2000" name="$l10n_configuration_valueWheelBroad" numDynamicConfigurations="1">
+        <wheels baseConfig="DEFAULT" ackermannSteeringIndex="2">
+          <wheel dimensions="600_70R28 600_70R30" rimOffset="0.063" />
+          <wheel dimensions="600_70R28 600_70R30" rimOffset="0.063" />
+          <wheel dimensions="600_70R28 600_70R30" rimOffset="0.063" />
+          <wheel dimensions="600_70R28 600_70R30" rimOffset="0.063" />
+        </wheels>
+        <foliageBendingModifier index="1" minX="-1.35" maxX="1.35" />
+        <foliageBendingModifier index="2" minX="-1.35" maxX="1.35" />
+      </wheelConfiguration>
+      <wheelConfiguration saveId="BROAD_FLOAT" price="7000" name="$l10n_configuration_valueWheelFloatation" numDynamicConfigurations="1">
+        <wheels baseConfig="DEFAULT" ackermannSteeringIndex="2">
+          <wheel dimensions="710_60R30" rimOffset="0.063" />
+          <wheel dimensions="710_60R30" rimOffset="0.063" />
+          <wheel dimensions="710_60R30" rimOffset="0.063" />
+          <wheel dimensions="710_60R30" rimOffset="0.063" />
+        </wheels>
+        <foliageBendingModifier index="1" minX="-1.4" maxX="1.4" />
+        <foliageBendingModifier index="2" minX="-1.4" maxX="1.4" />
+      </wheelConfiguration>
+      <wheelConfiguration saveId="NARROW" price="1000" name="$l10n_configuration_valueWheelNarrow" numDynamicConfigurations="1">
+        <wheels baseConfig="DEFAULT" isCareWheelConfiguration="true">
+          <wheel dimensions="340_85R38" rimOffset="0.059" />
+          <wheel dimensions="340_85R38" rimOffset="0.059" />
+          <wheel dimensions="340_85R38" rimOffset="0.059" />
+          <wheel dimensions="340_85R38" rimOffset="0.059" />
+        </wheels>
+      </wheelConfiguration>
+      <wheelConfiguration saveId="TWIN_BACK_NARROW" price="3000" name="$l10n_configuration_valueTwinWheelsBackNarrow" numDynamicConfigurations="1">
+        <wheels baseConfig="NARROW">
+          <wheel />
+          <wheel />
+          <wheel>
+            <additionalWheel configId="dual" offset="0.25">
+              <connector filename="$data/shared/wheels/rims/dual001_2.xml" />
+            </additionalWheel>
+          </wheel>
+          <wheel>
+            <additionalWheel configId="dual" offset="0.25">
+              <connector filename="$data/shared/wheels/rims/dual001_2.xml" />
+            </additionalWheel>
+          </wheel>
+        </wheels>
+      </wheelConfiguration>
+      <wheelConfiguration saveId="TWIN_ALL_NARROW" price="6000" name="$l10n_configuration_valueTwinWheelsNarrow" numDynamicConfigurations="1">
+        <wheels baseConfig="NARROW" ackermannSteeringIndex="2">
+          <wheel>
+            <additionalWheel configId="dual" offset="0.25">
+              <connector filename="$data/shared/wheels/rims/dual001_2.xml" />
+            </additionalWheel>
+          </wheel>
+          <wheel>
+            <additionalWheel configId="dual" offset="0.25">
+              <connector filename="$data/shared/wheels/rims/dual001_2.xml" />
+            </additionalWheel>
+          </wheel>
+          <wheel>
+            <additionalWheel configId="dual" offset="0.25">
+              <connector filename="$data/shared/wheels/rims/dual001_2.xml" />
+            </additionalWheel>
+          </wheel>
+          <wheel>
+            <additionalWheel configId="dual" offset="0.25">
+              <connector filename="$data/shared/wheels/rims/dual001_2.xml" />
+            </additionalWheel>
+          </wheel>
+        </wheels>
+      </wheelConfiguration>
+      <wheelConfiguration saveId="TWIN_BACK" price="5000" name="$l10n_configuration_valueTwinWheelsBack" numDynamicConfigurations="1">
+        <wheels baseConfig="DEFAULT" ackermannSteeringIndex="3">
+          <wheel />
+          <wheel />
+          <wheel>
+            <additionalWheel configId="dual" offset="0.05">
+              <connector filename="$data/shared/wheels/rims/dual001_2.xml" />
+            </additionalWheel>
+          </wheel>
+          <wheel>
+            <additionalWheel configId="dual" offset="0.05">
+              <connector filename="$data/shared/wheels/rims/dual001_2.xml" />
+            </additionalWheel>
+          </wheel>
+        </wheels>
+      </wheelConfiguration>
+      <wheelConfiguration saveId="TWIN_ALL" price="8000" name="$l10n_configuration_valueTwinWheelsAll" numDynamicConfigurations="1">
+        <wheels baseConfig="DEFAULT" ackermannSteeringIndex="3">
+          <wheel>
+            <additionalWheel configId="dual" offset="0.05">
+              <connector filename="$data/shared/wheels/rims/dual001_2.xml" />
+            </additionalWheel>
+          </wheel>
+          <wheel>
+            <additionalWheel configId="dual" offset="0.05">
+              <connector filename="$data/shared/wheels/rims/dual001_2.xml" />
+            </additionalWheel>
+          </wheel>
+          <wheel>
+            <additionalWheel configId="dual" offset="0.05">
+              <connector filename="$data/shared/wheels/rims/dual001_2.xml" />
+            </additionalWheel>
+          </wheel>
+          <wheel>
+            <additionalWheel configId="dual" offset="0.05">
+              <connector filename="$data/shared/wheels/rims/dual001_2.xml" />
+            </additionalWheel>
+          </wheel>
+        </wheels>
+      </wheelConfiguration>
+      <wheelConfiguration saveId="COMMUNAL" price="1000" name="$l10n_configuration_valueWheelCommunal" numDynamicConfigurations="1" tireCategories="TRACTOR_COMMUNAL">
+        <wheels baseConfig="DEFAULT">
+          <wheel dimensions="440_80R34" rimOffset="0.071" />
+          <wheel dimensions="440_80R34" rimOffset="0.071" />
+          <wheel dimensions="440_80R34" rimOffset="0.071" />
+          <wheel dimensions="440_80R34" rimOffset="0.071" />
+        </wheels>
+      </wheelConfiguration>
+    </wheelConfigurations>
+    <ackermannSteeringConfigurations>
+      <ackermannSteering rotSpeed="30" rotMax="34" rotCenter="0 -0.2" />
+      <ackermannSteering rotSpeed="30" rotMax="31" rotCenter="0 -0.2" />
+      <ackermannSteering rotSpeed="30" rotMax="19" rotCenter="0 -0.2" />
+    </ackermannSteeringConfigurations>
+    <hubs>
+      <hub linkNode="wheelFrontLeft" filename="$data/shared/wheels/hubs/hub_n10_2.xml" isLeft="true" scale="0.3 0.33 0.33" />
+      <hub linkNode="wheelFrontRight" filename="$data/shared/wheels/hubs/hub_n10_2.xml" isLeft="false" scale="0.3 0.33 0.33" />
+      <hub linkNode="wheelBackLeft" filename="$data/shared/wheels/hubs/hub_n10_2.xml" isLeft="true" scale="0.3 0.33 0.33" />
+      <hub linkNode="wheelBackRight" filename="$data/shared/wheels/hubs/hub_n10_2.xml" isLeft="false" scale="0.3 0.33 0.33" />
+    </hubs>
+    <rimMaterial materialTemplateName="MERCEDES_TRAC_SILBERDISTEL_BRIGHT" />
+  </wheels>
+  <design10Configurations title="$l10n_r3dRear">
+    <design10Configuration name="$l10n_r3dNone" price="0" isDefault="true" />
+    <design10Configuration name="$l10n_r3dKg500" price="1000">
+      <component node="mainComponent" additionalMass="500" additionalMassNode="r3dMassH500" useTotalMassReference="false" />
+      <objectChange node="r3dBallastH500" visibilityActive="true" visibilityInactive="false" />
+    </design10Configuration>
+    <design10Configuration name="$l10n_r3dKg1000" price="2000">
+      <component node="mainComponent" additionalMass="1000" additionalMassNode="r3dMassH1000" useTotalMassReference="false" />
+      <objectChange node="r3dBallastH1000" visibilityActive="true" visibilityInactive="false" />
+    </design10Configuration>
+    <design10Configuration name="$l10n_r3dKg1500" price="3000">
+      <component node="mainComponent" additionalMass="1500" additionalMassNode="r3dMassH1500" useTotalMassReference="false" />
+      <objectChange node="r3dBallastH1500" visibilityActive="true" visibilityInactive="false" />
+    </design10Configuration>
+  </design10Configurations>
+  <design4Configurations title="$l10n_fwPaint">
+    <design4Configuration name="$l10n_fwGreen" price="0">
+      <dependentConfiguration name="rimColor" index="1" />
+      <objectChange node="fwLack637" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack638" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack888" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack889" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack629" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack630" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack884" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack885" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack601" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack605" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack607" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack612" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack613" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack615" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack645" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack646" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack653" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack654" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack656" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack657" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack661" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack663" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack664" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack665" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack666" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack667" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack672" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack674" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack677" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack680" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack683" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack880" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack881" visibilityActive="true" visibilityInactive="false" />
+    </design4Configuration>
+    <design4Configuration name="$l10n_fwThistle" price="0" isDefault="true">
+      <dependentConfiguration name="rimColor" index="4" />
+      <objectChange node="fwLack1023" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1028" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1033" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1038" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1043" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1048" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1053" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1058" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1063" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1068" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1073" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1078" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1083" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1088" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1093" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1098" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1103" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1108" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1113" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1118" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1123" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1128" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1133" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1138" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1143" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1148" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1153" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1158" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1163" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1168" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1173" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1178" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1183" visibilityActive="true" visibilityInactive="false" />
+    </design4Configuration>
+    <design4Configuration name="$l10n_fwJet" price="0">
+      <dependentConfiguration name="rimColor" index="5" />
+      <objectChange node="fwLack1024" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1029" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1034" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1039" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1044" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1049" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1054" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1059" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1064" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1069" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1074" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1079" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1084" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1089" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1094" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1099" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1104" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1109" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1114" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1119" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1124" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1129" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1134" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1139" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1144" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1149" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1154" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1159" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1164" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1169" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1174" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1179" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1184" visibilityActive="true" visibilityInactive="false" />
+    </design4Configuration>
+    <design4Configuration name="$l10n_fwCreamRed" price="0">
+      <dependentConfiguration name="rimColor" index="6" />
+      <objectChange node="fwLack1025" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1030" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1035" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1040" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1045" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1050" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1055" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1060" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1065" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1070" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1075" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1080" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1085" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1090" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1095" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1100" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1105" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1110" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1115" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1120" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1125" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1130" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1135" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1140" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1145" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1150" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1155" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1160" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1165" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1170" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1175" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1180" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1185" visibilityActive="true" visibilityInactive="false" />
+    </design4Configuration>
+    <design4Configuration name="$l10n_fwMunicipal" price="0">
+      <dependentConfiguration name="rimColor" index="5" />
+      <objectChange node="fwLack1026" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1031" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1036" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1041" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1046" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1051" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1056" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1061" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1066" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1071" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1076" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1081" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1086" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1091" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1096" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1101" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1106" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1111" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1116" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1121" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1126" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1131" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1136" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1141" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1146" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1151" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1156" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1161" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1166" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1171" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1176" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1181" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1186" visibilityActive="true" visibilityInactive="false" />
+    </design4Configuration>
+    <design4Configuration name="$l10n_fwBlue" price="0">
+      <dependentConfiguration name="rimColor" index="7" />
+      <objectChange node="fwLack1027" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1032" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1037" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1042" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1047" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1052" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1057" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1062" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1067" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1072" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1077" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1082" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1087" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1092" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1097" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1102" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1107" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1112" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1117" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1122" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1127" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1132" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1137" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1142" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1147" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1152" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1157" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1162" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1167" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1172" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1177" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1182" visibilityActive="true" visibilityInactive="false" />
+      <objectChange node="fwLack1187" visibilityActive="true" visibilityInactive="false" />
+    </design4Configuration>
+  </design4Configurations>
+  <rimColorConfigurations useDefaultColors="true">
+    <rimColorConfiguration materialTemplateName="MERCEDES_TRAC_GREEN_LIGHT" />
+    <rimColorConfiguration materialTemplateName="SHARED_YELLOW2" />
+    <rimColorConfiguration materialTemplateName="chrome" />
+    <rimColorConfiguration materialTemplateName="MERCEDES_TRAC_SILBERDISTEL_BRIGHT" isDefault="true" />
+    <rimColorConfiguration materialTemplateName="SHARED_BLACKJET" />
+    <rimColorConfiguration materialTemplateName="LIZARD_ECRU1" />
+    <rimColorConfiguration materialTemplateName="SHARED_WHITE2" />
+  </rimColorConfigurations>
+  <designConfigurations title="$l10n_configuration_beacons">
+    <designConfiguration name="$l10n_configuration_nobeacon" price="0">
+      <objectChange node="beaconLightLeft" visibilityActive="false" />
+      <objectChange node="beaconLightRight" visibilityActive="false" />
+      <objectChange node="beaconLightLeft1" visibilityActive="false" />
+      <objectChange node="beaconLightRight1" visibilityActive="false" />
+      <objectChange node="beaconLightLeft2" visibilityActive="false" />
+      <objectChange node="beaconLightRight2" visibilityActive="false" />
+    </designConfiguration>
+    <designConfiguration name="$l10n_configuration_Beacon1" price="150">
+      <objectChange node="beaconLightLeft" visibilityActive="false" />
+      <objectChange node="beaconLightRight" visibilityActive="false" />
+      <objectChange node="beaconLightLeft1" visibilityActive="true" />
+      <objectChange node="beaconLightRight1" visibilityActive="true" />
+      <objectChange node="beaconLightLeft2" visibilityActive="false" />
+      <objectChange node="beaconLightRight2" visibilityActive="false" />
+    </designConfiguration>
+    <designConfiguration name="$l10n_configuration_Beacon2" price="150">
+      <objectChange node="beaconLightLeft" visibilityActive="true" />
+      <objectChange node="beaconLightRight" visibilityActive="true" />
+      <objectChange node="beaconLightLeft1" visibilityActive="false" />
+      <objectChange node="beaconLightRight1" visibilityActive="false" />
+      <objectChange node="beaconLightLeft2" visibilityActive="false" />
+      <objectChange node="beaconLightRight2" visibilityActive="false" />
+    </designConfiguration>
+    <designConfiguration name="$l10n_configuration_Beacon3" price="150">
+      <objectChange node="beaconLightLeft" visibilityActive="false" />
+      <objectChange node="beaconLightRight" visibilityActive="false" />
+      <objectChange node="beaconLightLeft1" visibilityActive="false" />
+      <objectChange node="beaconLightRight1" visibilityActive="false" />
+      <objectChange node="beaconLightLeft2" visibilityActive="true" />
+      <objectChange node="beaconLightRight2" visibilityActive="true" />
+    </designConfiguration>
+  </designConfigurations>
+  <design2Configurations title="$l10n_configuration_strobes">
+    <design2Configuration name="$l10n_configuration_valueNo" price="0">
+      <objectChange node="beaconStrobe1" visibilityActive="false" />
+      <objectChange node="beaconStrobe2" visibilityActive="false" />
+      <objectChange node="beaconStrobe3" visibilityActive="false" />
+      <objectChange node="beaconStrobe4" visibilityActive="false" />
+      <objectChange node="beaconStrobe5" visibilityActive="false" />
+      <objectChange node="beaconStrobe6" visibilityActive="false" />
+    </design2Configuration>
+    <design2Configuration name="$l10n_configuration_side" price="50">
+      <objectChange node="beaconStrobe1" visibilityActive="true" />
+      <objectChange node="beaconStrobe2" visibilityActive="true" />
+      <objectChange node="beaconStrobe3" visibilityActive="false" />
+      <objectChange node="beaconStrobe4" visibilityActive="false" />
+      <objectChange node="beaconStrobe5" visibilityActive="true" />
+      <objectChange node="beaconStrobe6" visibilityActive="true" />
+    </design2Configuration>
+    <design2Configuration name="$l10n_configuration_grill" price="50">
+      <objectChange node="beaconStrobe1" visibilityActive="false" />
+      <objectChange node="beaconStrobe2" visibilityActive="false" />
+      <objectChange node="beaconStrobe3" visibilityActive="true" />
+      <objectChange node="beaconStrobe4" visibilityActive="true" />
+      <objectChange node="beaconStrobe5" visibilityActive="false" />
+      <objectChange node="beaconStrobe6" visibilityActive="false" />
+    </design2Configuration>
+    <design2Configuration name="$l10n_configuration_both" price="100">
+      <objectChange node="beaconStrobe1" visibilityActive="true" />
+      <objectChange node="beaconStrobe2" visibilityActive="true" />
+      <objectChange node="beaconStrobe3" visibilityActive="true" />
+      <objectChange node="beaconStrobe4" visibilityActive="true" />
+      <objectChange node="beaconStrobe5" visibilityActive="true" />
+      <objectChange node="beaconStrobe6" visibilityActive="true" />
+    </design2Configuration>
+  </design2Configurations>
+  <crabSteering>
+    <steeringMode name="$l10n_action_steeringModeAllWheel">
+      <wheel index="1" offset="0" />
+      <wheel index="2" offset="0" />
+      <wheel index="3" offset="0" />
+      <wheel index="4" offset="0" />
+    </steeringMode>
+    <steeringMode name="$l10n_action_steeringModeFrontWheel">
+      <wheel index="1" offset="0" locked="false" />
+      <wheel index="2" offset="0" locked="false" />
+      <wheel index="3" offset="0" locked="true" />
+      <wheel index="4" offset="0" locked="true" />
+    </steeringMode>
+    <steeringMode name="$l10n_action_steeringModeCrabLeft">
+      <wheel index="1" offset="15" />
+      <wheel index="2" offset="15" />
+      <wheel index="3" offset="15" />
+      <wheel index="4" offset="15" />
+    </steeringMode>
+    <steeringMode name="$l10n_action_steeringModeCrabRight">
+      <wheel index="1" offset="-15" />
+      <wheel index="2" offset="-15" />
+      <wheel index="3" offset="-15" />
+      <wheel index="4" offset="-15" />
+    </steeringMode>
+    <dashboards>
+      <dashboard displayType="ROT" node="r3dSteeringDial" valueType="state" states="1" rotAxis="1" minRot="0" maxRot="22.5" doInterpolation="true" interpolationSpeed="6" />
+      <dashboard displayType="ROT" node="r3dSteeringDial" valueType="state" states="2" rotAxis="1" minRot="0" maxRot="-22.5" doInterpolation="true" interpolationSpeed="6" />
+      <dashboard displayType="ROT" node="r3dSteeringDial" valueType="state" states="3" rotAxis="1" minRot="0" maxRot="67.5" doInterpolation="true" interpolationSpeed="6" />
+      <dashboard displayType="ROT" node="r3dSteeringDial" valueType="state" states="4" rotAxis="1" minRot="0" maxRot="-67.5" doInterpolation="true" interpolationSpeed="6" />
+    </dashboards>
+  </crabSteering>
+  <lights>
+    <states>
+      <state lightTypes="0" />
+      <state lightTypes="0 1" />
+      <state lightTypes="0 1 2" />
+    </states>
+    <sharedLight linkNode="plateNumberLightBackLeft" filename="$data/shared/assets/lights/lizard/plateNumberLight01.xml" />
+    <sharedLight linkNode="plateNumberLightBackRight" filename="$data/shared/assets/lights/lizard/plateNumberLight01.xml" />
+    <sharedLight linkNode="worklightWingLeft" filename="$data/shared/assets/lights/hella/hellaWorkingLight01.xml">
+      <rotationNode name="rotationNode1" rotation="-20 180 0" />
+    </sharedLight>
+    <sharedLight linkNode="worklightWingRight" filename="$data/shared/assets/lights/hella/hellaWorkingLight01.xml">
+      <rotationNode name="rotationNode1" rotation="-20 180 0" />
+    </sharedLight>
+    <sharedLight linkNode="worklightLowerLeft" filename="$data/shared/assets/lights/hella/hellaWorkingLight01.xml" lightTypes="2">
+      <rotationNode name="rotationNode1" rotation="-10 0 0" />
+    </sharedLight>
+    <sharedLight linkNode="worklightLowerRight" filename="$data/shared/assets/lights/hella/hellaWorkingLight01.xml" lightTypes="2">
+      <rotationNode name="rotationNode1" rotation="-10 0 0" />
+    </sharedLight>
+    <realLights>
+      <low>
+        <light node="frontLightLow" lightTypes="0" excludedLightTypes="2 3" />
+        <light node="worklightBackLow" lightTypes="1" />
+        <light node="worklightFrontLow" lightTypes="2" />
+        <light node="highBeamLow" lightTypes="3" />
+        <turnLightLeft node="r3dLeftFrontLow" />
+        <turnLightRight node="r3dRightFrontLow" />
+        <turnLightRight node="r3dRightBackLow" />
+        <turnLightLeft node="r3dLeftBackLow" />
+      </low>
+      <high>
+        <light node="frontLightHighBottom" lightTypes="0" excludedLightTypes="2 3" isBottomLight="true" />
+        <light node="frontLightHighTop" lightTypes="0" excludedLightTypes="2 3" />
+        <light node="numberPlateLight" lightTypes="0" />
+        <light node="backLightsHigh" lightTypes="0" />
+        <light node="worklightBackTopHigh" lightTypes="1" />
+        <light node="worklightBottomHigh" lightTypes="2" />
+        <light node="worklightTopHigh" lightTypes="2" />
+        <light node="highBeamHighBottom" lightTypes="3" />
+        <brakeLight node="backLightsHigh" />
+        <turnLightLeft node="turnLightLeftFront" />
+        <turnLightRight node="turnLightRightFront" />
+        <turnLightLeft node="turnLightLeftBack" />
+        <turnLightRight node="turnLightRightBack" />
+      </high>
+    </realLights>
+    <beaconLights>
+      <beaconLight node="beaconLightLeft" filename="$data/shared/assets/beaconLights/lizard/beaconLight10.xml" />
+      <beaconLight node="beaconLightRight" filename="$data/shared/assets/beaconLights/lizard/beaconLight10.xml" />
+      <beaconLight node="beaconLightLeft1" filename="$data/shared/assets/beaconLights/lizard/beaconLight09.xml" />
+      <beaconLight node="beaconLightRight1" filename="$data/shared/assets/beaconLights/lizard/beaconLight09.xml" />
+      <beaconLight node="beaconLightLeft2" filename="$data/shared/assets/beaconLights/lizard/beaconLight02.xml" />
+      <beaconLight node="beaconLightRight2" filename="$data/shared/assets/beaconLights/lizard/beaconLight02.xml" />
+      <beaconLight node="beaconStrobe1" filename="r3dStrobe.xml" realLight="beaconStrobe1Spot" />
+      <beaconLight node="beaconStrobe2" filename="r3dStrobe.xml" realLight="beaconStrobe2Spot" />
+      <beaconLight node="beaconStrobe3" filename="r3dStrobe.xml" realLight="beaconStrobe3Spot" />
+      <beaconLight node="beaconStrobe4" filename="r3dStrobe.xml" realLight="beaconStrobe4Spot" />
+      <beaconLight node="beaconStrobe5" filename="r3dStrobe.xml" realLight="beaconStrobe5Spot" />
+      <beaconLight node="beaconStrobe6" filename="r3dStrobe.xml" realLight="beaconStrobe6Spot" />
+    </beaconLights>
+    <dashboards>
+      <dashboard displayType="EMITTER" node="r3dSteeringScale" valueType="lightState" groups="MOTOR_ACTIVE" intensity="0.1" inactiveIntensity="0.1" lightTypes="0" />
+      <dashboard displayType="EMITTER" node="r3dSignalWorkFront" valueType="lightState" groups="MOTOR_ACTIVE" intensity="1" inactiveIntensity="0.1" lightTypes="2" />
+      <dashboard displayType="EMITTER" node="r3dSignalWorkRear" valueType="lightState" groups="MOTOR_ACTIVE" intensity="1" inactiveIntensity="0.1" lightTypes="1" />
+      <dashboard displayType="EMITTER" node="r3dSignalBeacon" valueType="beaconLight" groups="MOTOR_ACTIVE" intensity="0.5" inactiveIntensity="0.1" />
+      <dashboard displayType="EMITTER" node="r3dSignalHazard" valueType="turnLightHazard" baseColor="SHARED_BLACK4" intensity="0.5" />
+      <dashboard displayType="EMITTER" node="r3dSignalLeft" valueType="turnLightLeft" baseColor="SHARED_BLACK4" intensity="0.5" />
+      <dashboard displayType="EMITTER" node="r3dSignalRight" valueType="turnLightRight" baseColor="SHARED_BLACK4" intensity="0.5" />
+      <dashboard displayType="EMITTER" node="r3dSignalRoad" valueType="lightState" lightTypes="0" idleValue="-1" intensity="0.5" />
+      <dashboard displayType="EMITTER" node="r3dSignalBeam" valueType="lightState" lightTypes="3" idleValue="-1" intensity="0.5" />
+      <dashboard displayType="ROT" node="indicator" valueType="turnLight" groups="MOTOR_ACTIVE" minRot="0 0 -10" maxRot="0 0 10" doInterpolation="true" interpolationSpeed="0.01" />
+    </dashboards>
+    <defaultLights>
+      <defaultLight node="r3dLowLamps" lightTypes="0 3" toggleVisibility="true" isBottomLight="true" />
+      <defaultLight node="r3dWorkFront" toggleVisibility="true" lightTypes="2" />
+      <defaultLight node="r3dWorkRear" toggleVisibility="true" lightTypes="1" />
+      <defaultLight node="r3dTop" toggleVisibility="true" lightTypes="0 3" />
+      <defaultLight node="r3dAux" toggleVisibility="true" lightTypes="3" />
+      <defaultLight node="r3dTail" toggleVisibility="true" lightTypes="0" />
+      <defaultLight node="r3dGlowSeitenpultdialPrint" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowInstrumentedialPrint" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowInstrumentewarn" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowInstrumentegreenBand" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowZeigerSpeedpointer" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowZeigerRPMochre" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowZeigerTemppointer" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowZeigerFuelpointer" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowZeigerAdbluepointer" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowZeigerAirpointer" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dcabDipped" lightTypes="0" toggleVisibility="true" />
+      <defaultLight node="r3dcabBeam" lightTypes="3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowHolmschalterdialPrint" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowDachradioreadout" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowDachradiodialPrint" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowDachradioochre" lightTypes="0 3" toggleVisibility="true" />
+      <defaultLight node="r3dGlowDachradioivory" lightTypes="0 3" toggleVisibility="true" />
+    </defaultLights>
+    <brakeLights>
+      <brakeLight node="r3dBrake" toggleVisibility="true" />
+    </brakeLights>
+    <turnLights>
+      <turnLightLeft node="r3dTurnLeft" uvSlotIndex="1" intensity="6" />
+      <turnLightRight node="r3dTurnRight" uvSlotIndex="1" intensity="6" />
+      <turnLightLeft node="r3dcabLeft" uvSlotIndex="1" intensity="1.8" />
+      <turnLightRight node="r3dcabRight" uvSlotIndex="1" intensity="1.8" />
+    </turnLights>
+  </lights>
+  <speedRotatingParts>
+    <speedRotatingPart node="cardanFront" radius="0.175" />
+    <speedRotatingPart node="cardanFrontPart" radius="0.175" />
+    <speedRotatingPart node="cardanRear" radius="-0.175" />
+    <speedRotatingPart node="brakeFrontLeft" wheelIndex="1" />
+    <speedRotatingPart node="brakeFrontRight" wheelIndex="2" />
+    <speedRotatingPart node="brakeRearLeft" wheelIndex="3" />
+    <speedRotatingPart node="brakeRearRight" wheelIndex="4" />
+  </speedRotatingParts>
+  <attacherJoints comboDuration="2">
+    <attacherJoint node="attacherJointBack" upperRotationOffset="0.16" moveTime="2.5" comboTime="1">
+      <distanceToGround lower="0.31" upper="1.06" />
+      <rotationNode node="attacherJointBackRot" lowerRotation="-20.5 0 0" upperRotation="31 0 0" />
+      <rotationNode2 node="attacherJointBackRot2" />
+      <bottomArm rotationNode="attacherJointBackArmBottom" translationNode="attacherJointBackArmBottomTrans" referenceNode="referencePointBackBottom" zScale="-1" startRotation="-15 0 0" categoryRange="1 3" defaultCategory="2">
+        <armLeft node="attacherJointBackArmBottomLeft" referenceNode="attacherJointBackArmBottomLeftRef" />
+        <armRight node="attacherJointBackArmBottomRight" referenceNode="attacherJointBackArmBottomRightRef" />
+      </bottomArm>
+      <topArm baseNode="attacherJointBackArmTop" filename="$data/shared/assets/upperLinks/walterscheidHO_140_750.xml" zScale="-1" materialTemplateName="SHARED_BLACK4" materialTemplateName2="silverScratched" useBrandDecal="false" useMountArm="false" />
+      <schema position="1 0" rotation="0" invertX="false" />
+      <visuals hide="trailerAttacherNode trailerLowNode" />
+      <objectChange node="trailerAttacherNode" visibilityActive="false" visibilityInactive="true" />
+    </attacherJoint>
+    <attacherJointConfigurations title="$l10n_r3dFront">
+      <attacherJointConfiguration name="$l10n_r3dLinkage" price="0" isDefault="true">
+        <attacherJoint node="attacherJointFront" upperRotationOffset="-0.16" moveTime="2.5" comboTime="0" useTopLights="false">
+          <distanceToGround lower="0.32" upper="1.10" />
+          <rotationNode node="attacherJointFrontRot" lowerRotation="17 0 0" upperRotation="-44 0 0" />
+          <rotationNode2 node="attacherJointFrontRot2" />
+          <bottomArm rotationNode="attacherJointFrontArmBottom" translationNode="attacherJointFrontArmBottomTrans" referenceNode="referencePointFrontBottom" zScale="1" startRotation="-25 0 0" categoryRange="2" />
+          <topArm baseNode="attacherJointFrontArmTop" filename="$data/shared/assets/upperLinks/walterscheidSO_65_560.xml" zScale="1" toggleVisibility="true" secondPartUseMainColor="false" materialTemplateName="SHARED_BLACK4" materialTemplateName2="silverScratched" useBrandDecal="false" useMountArm="false" />
+          <schema position="1 0" rotation="0" invertX="true" />
+          <objectChange node="bottomLinkFrontLeftPart" rotationActive="0 0 0" rotationInactive="-63 0 0" />
+          <objectChange node="bottomLinkFrontRightPart" rotationActive="0 0 0" rotationInactive="-63 0 0" />
+        </attacherJoint>
+        <attacherJoint node="trailerAttacherJointBack" jointType="trailer" lowerRotLimit="25 60 50" allowsJointLimitMovement="false" comboTime="1">
+          <distanceToGround lower="0.41" upper="1.03" />
+          <transNode node="trailerAttacherNode" minY="0.515" maxY="1.135">
+            <dependentBottomArm node="attacherJointBackArmBottom" threshold="0.64" rotation="35 0 0" />
+          </transNode>
+          <schema position="1 0" rotation="0" invertX="false" />
+          <visuals hide="trailerLowNode" nodes="trailerAttacherNode" />
+        </attacherJoint>
+        <attacherJoint node="trailerAttacherJointBackLow" jointType="trailerLow" lowerRotLimit="25 60 50" lowerTransLimit="0 0 0" allowsJointLimitMovement="false" comboTime="1">
+          <distanceToGround lower="0.46" upper="1.00" />
+          <transNode node="trailerLowNode" minY="0.56" maxY="1.105">
+            <dependentBottomArm node="attacherJointBackArmBottom" threshold="0.64" rotation="35 0 0" />
+          </transNode>
+          <schema position="1 0" rotation="0" invertX="false" />
+          <visuals hide="trailerAttacherNode" nodes="trailerLowNode" />
+          <steeringBars leftNode="trailerSteeringLeftRef" rightNode="trailerSteeringRightRef" />
+        </attacherJoint>
+        <attacherJoint node="trailerAttacherJointFront" jointType="trailer" lowerRotLimit="25 70 50" lowerTransLimit="0 0 0" allowsJointLimitMovement="false" comboTime="0">
+          <schema position="1 0" rotation="0" invertX="true" />
+          <objectChange node="bottomLinkFrontLeftPart" visibilityActive="false" visibilityInactive="true" />
+          <objectChange node="bottomLinkFrontRightPart" visibilityActive="false" visibilityInactive="true" />
+        </attacherJoint>
+        <objectChange node="attacherJointFrontArmBottom" visibilityActive="true" visibilityInactive="false" />
+        <objectChange node="attacherJointFrontArmTop" visibilityActive="true" visibilityInactive="false" />
+        <objectChange node="bottomArmFrontHydraulic" visibilityActive="true" visibilityInactive="false" />
+      </attacherJointConfiguration>
+      <attacherJointConfiguration name="$l10n_r3dKg500" price="1000">
+        <component node="mainComponent" additionalMass="500" additionalMassNode="r3dMassV500" useTotalMassReference="false" />
+        <objectChange node="r3dBallastV500" visibilityActive="true" visibilityInactive="false" />
+        <attacherJoint node="r3dTow500" jointType="trailer" lowerRotLimit="25 70 50" lowerTransLimit="0 0 0" allowsJointLimitMovement="false" comboTime="0" useTopLights="false">
+          <schema position="1 0" rotation="0" invertX="true" />
+        </attacherJoint>
+        <attacherJoint node="trailerAttacherJointBack" jointType="trailer" lowerRotLimit="25 60 50" allowsJointLimitMovement="false" comboTime="1">
+          <distanceToGround lower="0.41" upper="1.03" />
+          <transNode node="trailerAttacherNode" minY="0.515" maxY="1.135">
+            <dependentBottomArm node="attacherJointBackArmBottom" threshold="0.64" rotation="35 0 0" />
+          </transNode>
+          <schema position="1 0" rotation="0" invertX="false" />
+          <visuals hide="trailerLowNode" nodes="trailerAttacherNode" />
+        </attacherJoint>
+        <attacherJoint node="trailerAttacherJointBackLow" jointType="trailerLow" lowerRotLimit="25 60 50" lowerTransLimit="0 0 0" allowsJointLimitMovement="false" comboTime="1">
+          <distanceToGround lower="0.46" upper="1.00" />
+          <transNode node="trailerLowNode" minY="0.56" maxY="1.105">
+            <dependentBottomArm node="attacherJointBackArmBottom" threshold="0.64" rotation="35 0 0" />
+          </transNode>
+          <schema position="1 0" rotation="0" invertX="false" />
+          <visuals hide="trailerAttacherNode" nodes="trailerLowNode" />
+          <steeringBars leftNode="trailerSteeringLeftRef" rightNode="trailerSteeringRightRef" />
+        </attacherJoint>
+      </attacherJointConfiguration>
+      <attacherJointConfiguration name="$l10n_r3dKg1000" price="2000">
+        <component node="mainComponent" additionalMass="1000" additionalMassNode="r3dMassV1000" useTotalMassReference="false" />
+        <objectChange node="r3dBallastV1000" visibilityActive="true" visibilityInactive="false" />
+        <attacherJoint node="r3dTow1000" jointType="trailer" lowerRotLimit="25 70 50" lowerTransLimit="0 0 0" allowsJointLimitMovement="false" comboTime="0" useTopLights="false">
+          <schema position="1 0" rotation="0" invertX="true" />
+        </attacherJoint>
+        <attacherJoint node="trailerAttacherJointBack" jointType="trailer" lowerRotLimit="25 60 50" allowsJointLimitMovement="false" comboTime="1">
+          <distanceToGround lower="0.41" upper="1.03" />
+          <transNode node="trailerAttacherNode" minY="0.515" maxY="1.135">
+            <dependentBottomArm node="attacherJointBackArmBottom" threshold="0.64" rotation="35 0 0" />
+          </transNode>
+          <schema position="1 0" rotation="0" invertX="false" />
+          <visuals hide="trailerLowNode" nodes="trailerAttacherNode" />
+        </attacherJoint>
+        <attacherJoint node="trailerAttacherJointBackLow" jointType="trailerLow" lowerRotLimit="25 60 50" lowerTransLimit="0 0 0" allowsJointLimitMovement="false" comboTime="1">
+          <distanceToGround lower="0.46" upper="1.00" />
+          <transNode node="trailerLowNode" minY="0.56" maxY="1.105">
+            <dependentBottomArm node="attacherJointBackArmBottom" threshold="0.64" rotation="35 0 0" />
+          </transNode>
+          <schema position="1 0" rotation="0" invertX="false" />
+          <visuals hide="trailerAttacherNode" nodes="trailerLowNode" />
+          <steeringBars leftNode="trailerSteeringLeftRef" rightNode="trailerSteeringRightRef" />
+        </attacherJoint>
+      </attacherJointConfiguration>
+      <attacherJointConfiguration name="$l10n_r3dKg1500" price="3000">
+        <component node="mainComponent" additionalMass="1500" additionalMassNode="r3dMassV1500" useTotalMassReference="false" />
+        <objectChange node="r3dBallastV1500" visibilityActive="true" visibilityInactive="false" />
+        <attacherJoint node="r3dTow1500" jointType="trailer" lowerRotLimit="25 70 50" lowerTransLimit="0 0 0" allowsJointLimitMovement="false" comboTime="0" useTopLights="false">
+          <schema position="1 0" rotation="0" invertX="true" />
+        </attacherJoint>
+        <attacherJoint node="trailerAttacherJointBack" jointType="trailer" lowerRotLimit="25 60 50" allowsJointLimitMovement="false" comboTime="1">
+          <distanceToGround lower="0.41" upper="1.03" />
+          <transNode node="trailerAttacherNode" minY="0.515" maxY="1.135">
+            <dependentBottomArm node="attacherJointBackArmBottom" threshold="0.64" rotation="35 0 0" />
+          </transNode>
+          <schema position="1 0" rotation="0" invertX="false" />
+          <visuals hide="trailerLowNode" nodes="trailerAttacherNode" />
+        </attacherJoint>
+        <attacherJoint node="trailerAttacherJointBackLow" jointType="trailerLow" lowerRotLimit="25 60 50" lowerTransLimit="0 0 0" allowsJointLimitMovement="false" comboTime="1">
+          <distanceToGround lower="0.46" upper="1.00" />
+          <transNode node="trailerLowNode" minY="0.56" maxY="1.105">
+            <dependentBottomArm node="attacherJointBackArmBottom" threshold="0.64" rotation="35 0 0" />
+          </transNode>
+          <schema position="1 0" rotation="0" invertX="false" />
+          <visuals hide="trailerAttacherNode" nodes="trailerLowNode" />
+          <steeringBars leftNode="trailerSteeringLeftRef" rightNode="trailerSteeringRightRef" />
+        </attacherJoint>
+      </attacherJointConfiguration>
+    </attacherJointConfigurations>
+  </attacherJoints>
+  <powerTakeOffs>
+    <output attacherJointIndices="1 3 4" outputNode="ptoBack" />
+    <output outputNode="ptoFront" attacherJointNodes="attacherJointFront trailerAttacherJointFront" />
+  </powerTakeOffs>
+  <connectionHoses>
+    <target attacherJointIndices="1 3 4" type="hydraulicIn" node="hydraulicIn01">
+      <objectChange node="hydraulicIn01_cover" rotationActive="80 0 0" rotationInactive="0 0 0" />
+    </target>
+    <target attacherJointIndices="1 3 4" type="hydraulicOut" node="hydraulicOut01">
+      <objectChange node="hydraulicOut01_cover" rotationActive="80 0 0" rotationInactive="0 0 0" />
+    </target>
+    <target attacherJointIndices="1 3 4" type="hydraulicIn" node="hydraulicIn02">
+      <objectChange node="hydraulicIn02_cover" rotationActive="80 0 0" rotationInactive="0 0 0" />
+    </target>
+    <target attacherJointIndices="1 3 4" type="hydraulicOut" node="hydraulicOut02">
+      <objectChange node="hydraulicOut02_cover" rotationActive="80 0 0" rotationInactive="0 0 0" />
+    </target>
+    <target attacherJointIndices="1 3 4" type="hydraulicIn" node="hydraulicIn03">
+      <objectChange node="hydraulicIn03_cover" rotationActive="80 0 0" rotationInactive="0 0 0" />
+    </target>
+    <target attacherJointIndices="1 3 4" type="hydraulicOut" node="hydraulicOut03">
+      <objectChange node="hydraulicOut03_cover" rotationActive="80 0 0" rotationInactive="0 0 0" />
+    </target>
+    <target attacherJointIndices="1 3 4" type="hydraulicIn" node="hydraulicIn04">
+      <objectChange node="hydraulicIn04_cover" rotationActive="80 0 0" rotationInactive="0 0 0" />
+    </target>
+    <target attacherJointIndices="1 3 4" type="hydraulicOut" node="hydraulicOut04">
+      <objectChange node="hydraulicOut04_cover" rotationActive="80 0 0" rotationInactive="0 0 0" />
+    </target>
+    <target attacherJointIndices="1 3 4" type="hydraulicIn" node="hydraulicIn05">
+      <objectChange node="hydraulicIn05_cover" rotationActive="80 0 0" rotationInactive="0 0 0" />
+    </target>
+    <target attacherJointIndices="1 3 4" type="hydraulicOut" node="hydraulicOut05">
+      <objectChange node="hydraulicOut05_cover" rotationActive="80 0 0" rotationInactive="0 0 0" />
+    </target>
+    <target attacherJointIndices="1 3 4" type="electric" node="electricBack" socket="electric" />
+    <target type="hydraulicIn" node="hydraulicIn06" attacherJointNodes="attacherJointFront trailerAttacherJointFront r3dTow500 r3dTow1000 r3dTow1500">
+      <objectChange node="hydraulicIn06_cover" rotationActive="0 0 0" rotationInactive="-90 0 0" />
+    </target>
+    <target type="hydraulicOut" node="hydraulicOut06" attacherJointNodes="attacherJointFront trailerAttacherJointFront r3dTow500 r3dTow1000 r3dTow1500">
+      <objectChange node="hydraulicOut06_cover" rotationActive="0 0 0" rotationInactive="-90 0 0" />
+    </target>
+    <target type="hydraulicIn" node="hydraulicIn07" attacherJointNodes="attacherJointFront trailerAttacherJointFront r3dTow500 r3dTow1000 r3dTow1500">
+      <objectChange node="hydraulicIn07_cover" rotationActive="80 0 0" rotationInactive="0 0 0" />
+    </target>
+    <target type="hydraulicOut" node="hydraulicOut07" attacherJointNodes="attacherJointFront trailerAttacherJointFront r3dTow500 r3dTow1000 r3dTow1500">
+      <objectChange node="hydraulicOut07_cover" rotationActive="80 0 0" rotationInactive="0 0 0" />
+    </target>
+    <target type="electric" node="electricFront" socket="electric" attacherJointNodes="attacherJointFront trailerAttacherJointFront r3dTow500 r3dTow1000 r3dTow1500" />
+    <target attacherJointIndices="1 3 4" type="airDoubleRed" node="airDoubleOrange" socket="air_red" />
+    <target attacherJointIndices="1 3 4" type="airDoubleYellow" node="airDoubleYellow" socket="air_yellow" />
+    <toolConnectorHose mountingNode="rightPipe">
+      <startTarget attacherJointIndices="2 3" type="TOOL_CONNECTOR_TOP_RIGHT" node="rightPipe_frontConnector" />
+      <endTarget attacherJointIndices="1" type="TOOL_CONNECTOR_TOP_RIGHT" node="rightPipe_backConnector" />
+    </toolConnectorHose>
+    <toolConnectorHose mountingNode="bottomPipe01">
+      <startTarget attacherJointIndices="2 3" type="TOOL_CONNECTOR_BOTTOM_01" node="bottomPipe01_frontConnector" />
+      <endTarget attacherJointIndices="1" type="TOOL_CONNECTOR_BOTTOM_01" node="bottomPipe01_backConnector" />
+    </toolConnectorHose>
+    <toolConnectorHose mountingNode="bottomPipe02">
+      <startTarget attacherJointIndices="2 3" type="TOOL_CONNECTOR_BOTTOM_02" node="bottomPipe02_frontConnector" />
+      <endTarget attacherJointIndices="1" type="TOOL_CONNECTOR_BOTTOM_02" node="bottomPipe02_backConnector" />
+    </toolConnectorHose>
+    <toolConnectorHose mountingNode="bottomPipe03">
+      <startTarget attacherJointIndices="2 3" type="TOOL_CONNECTOR_BOTTOM_03" node="bottomPipe03_frontConnector" />
+      <endTarget attacherJointIndices="1" type="TOOL_CONNECTOR_BOTTOM_03" node="bottomPipe03_backConnector" />
+    </toolConnectorHose>
+    <toolConnectorHose mountingNode="bottomPipe04">
+      <startTarget attacherJointIndices="2 3" type="TOOL_CONNECTOR_BOTTOM_04" node="bottomPipe04_frontConnector" />
+      <endTarget attacherJointIndices="1" type="TOOL_CONNECTOR_BOTTOM_04" node="bottomPipe04_backConnector" />
+    </toolConnectorHose>
+  </connectionHoses>
+  <enterable isTabbable="true">
+    <enterReferenceNode node="mainComponent" />
+    <exitPoint node="exitPoint" />
+    <cameras>
+      <camera node="outdoorCamera" rotatable="true" rotateNode="outdoorCameraTarget" limit="true" useWorldXZRotation="true" rotMinX="-1.4" rotMaxX="1" transMin="4" transMax="40" translation="0 0 7.3" rotation="-15 180 0" useMirror="true">
+        <raycastNode node="cameraRaycastNode1" />
+        <raycastNode node="cameraRaycastNode2" />
+        <raycastNode node="cameraRaycastNode3" />
+      </camera>
+      <camera node="indoorCamera" rotatable="true" limit="true" rotMinX="-1.1" rotMaxX="0.4" transMin="0" transMax="0" useMirror="true" isInside="true" shadowFocusBox="shadowFocusBox" suspensionNodeIndex="1" />
+    </cameras>
+    <characterNode node="player_skin" cameraMinDistance="0.5">
+      <target ikChain="rightFoot" targetNode="player_rightFoot" />
+      <target ikChain="leftFoot" targetNode="player_leftFoot" />
+      <target ikChain="rightArm" targetNode="r3dRightGrip" poseId="wideFingers" />
+      <target ikChain="leftArm" targetNode="player_leftHand" />
+    </characterNode>
+    <characterTargetNodeModifier node="player_rightFoot" transitionTime="0.1">
+      <state node="playerRightFootTargetGas" referenceNode="gasPedal" />
+      <state node="playerRightFootTargetBrake" referenceNode="brakePedal" />
+    </characterTargetNodeModifier>
+    <passengerSeats>
+      <passengerSeat node="passengerSeat01" exitPoint="exitPointPassenger" outdoorCameraIndex="1">
+        <camera node="passengerSeatCamera1" rotatable="true" limit="true" rotMinX="-1.1" rotMaxX="0.4" transMin="0" transMax="0" useMirror="true" isInside="true" positionSmoothingParameter="0" />
+        <characterNode node="passengerSeat01Skin" cameraMinDistance="0.5">
+          <target ikChain="leftArm" targetNode="passengerSeat01PlayerLeftHand" poseId="flatFingers" />
+          <target ikChain="rightArm" targetNode="passengerSeat01PlayerRightHand" poseId="flatFingers" />
+          <target ikChain="leftFoot" targetNode="passengerSeat01PlayerLeftFoot" />
+          <target ikChain="rightFoot" targetNode="passengerSeat01PlayerRightFoot" />
+        </characterNode>
+      </passengerSeat>
+    </passengerSeats>
+    <mirrors>
+      <mirror node="decalMirrorLeftBig" prio="1" />
+      <mirror node="decalMirrorRightBig" prio="1" />
+      <mirror node="decalMirrorInterior" prio="2" />
+    </mirrors>
+  </enterable>
+  <motorized>
+    <consumerConfigurations>
+      <consumerConfiguration>
+        <consumer fillUnitIndex="1" usage="70" fillType="diesel" />
+        <consumer fillUnitIndex="2" usage="3.5" fillType="def" />
+        <consumer fillUnitIndex="3" usage="225" fillType="air" permanentConsumption="false" refillLitersPerSecond="300" refillCapacityPercentage="0.5" />
+      </consumerConfiguration>
+    </consumerConfigurations>
+    <differentialConfigurations>
+      <differentialConfiguration>
+        <differentials>
+          <differential torqueRatio="0.5" maxSpeedRatio="1.8" wheelIndex1="1" wheelIndex2="2" />
+          <differential torqueRatio="0.5" maxSpeedRatio="1.9" wheelIndex1="3" wheelIndex2="4" />
+          <differential torqueRatio="0.5" maxSpeedRatio="1.2" differentialIndex1="1" differentialIndex2="2" />
+        </differentials>
+      </differentialConfiguration>
+    </differentialConfigurations>
+    <motorConfigurations>
+      <motorConfiguration name="R3D-trac180" hp="178" price="0">
+        <motor torqueScale="0.752" minRpm="850" maxRpm="2200" maxForwardSpeed="65" maxBackwardSpeed="22" brakeForce="7.5" lowBrakeForceScale="0.22">
+          <torque normRpm="0.45" torque="0.9" />
+          <torque normRpm="0.5" torque="0.97" />
+          <torque normRpm="0.59" torque="1" />
+          <torque normRpm="0.72" torque="1" />
+          <torque normRpm="0.86" torque="0.88" />
+          <torque normRpm="1" torque="0.72" />
+        </motor>
+        <transmission minForwardGearRatio="10.2" maxForwardGearRatio="300" minBackwardGearRatio="32" maxBackwardGearRatio="300" name="$l10n_info_transmission_cvt" />
+        <objectChange node="r3dTyp180" visibilityActive="true" />
+        <objectChange node="r3dTyp210" visibilityActive="false" />
+        <objectChange node="r3dTyp235" visibilityActive="false" />
+        <objectChange node="r3dTyp320" visibilityActive="false" />
+      </motorConfiguration>
+      <motorConfiguration name="R3D-trac210" hp="210" price="5000">
+        <motor torqueScale="0.887" minRpm="850" maxRpm="2200" maxForwardSpeed="65" maxBackwardSpeed="22" brakeForce="7.5" lowBrakeForceScale="0.22">
+          <torque normRpm="0.45" torque="0.9" />
+          <torque normRpm="0.5" torque="0.97" />
+          <torque normRpm="0.59" torque="1" />
+          <torque normRpm="0.72" torque="1" />
+          <torque normRpm="0.86" torque="0.88" />
+          <torque normRpm="1" torque="0.72" />
+        </motor>
+        <transmission minForwardGearRatio="10.2" maxForwardGearRatio="300" minBackwardGearRatio="32" maxBackwardGearRatio="300" name="$l10n_info_transmission_cvt" />
+        <objectChange node="r3dTyp180" visibilityActive="false" />
+        <objectChange node="r3dTyp210" visibilityActive="true" />
+        <objectChange node="r3dTyp235" visibilityActive="false" />
+        <objectChange node="r3dTyp320" visibilityActive="false" />
+      </motorConfiguration>
+      <motorConfiguration name="R3D-trac235" hp="235" price="8500">
+        <motor torqueScale="0.993" minRpm="850" maxRpm="2200" maxForwardSpeed="65" maxBackwardSpeed="22" brakeForce="7.5" lowBrakeForceScale="0.22">
+          <torque normRpm="0.45" torque="0.9" />
+          <torque normRpm="0.5" torque="0.97" />
+          <torque normRpm="0.59" torque="1" />
+          <torque normRpm="0.72" torque="1" />
+          <torque normRpm="0.86" torque="0.88" />
+          <torque normRpm="1" torque="0.72" />
+        </motor>
+        <transmission minForwardGearRatio="10.2" maxForwardGearRatio="300" minBackwardGearRatio="32" maxBackwardGearRatio="300" name="$l10n_info_transmission_cvt" />
+        <objectChange node="r3dTyp180" visibilityActive="false" />
+        <objectChange node="r3dTyp210" visibilityActive="false" />
+        <objectChange node="r3dTyp235" visibilityActive="true" />
+        <objectChange node="r3dTyp320" visibilityActive="false" />
+      </motorConfiguration>
+      <motorConfiguration name="R3D-trac320" hp="320" price="31500">
+        <motor torqueScale="1.352" minRpm="850" maxRpm="2200" maxForwardSpeed="65" maxBackwardSpeed="22" brakeForce="7.5" lowBrakeForceScale="0.22">
+          <torque normRpm="0.45" torque="0.9" />
+          <torque normRpm="0.5" torque="0.97" />
+          <torque normRpm="0.59" torque="1" />
+          <torque normRpm="0.72" torque="1" />
+          <torque normRpm="0.86" torque="0.88" />
+          <torque normRpm="1" torque="0.72" />
+        </motor>
+        <transmission minForwardGearRatio="10.2" maxForwardGearRatio="300" minBackwardGearRatio="32" maxBackwardGearRatio="300" name="$l10n_info_transmission_cvt" />
+        <objectChange node="r3dTyp180" visibilityActive="false" />
+        <objectChange node="r3dTyp210" visibilityActive="false" />
+        <objectChange node="r3dTyp235" visibilityActive="false" />
+        <objectChange node="r3dTyp320" visibilityActive="true" />
+      </motorConfiguration>
+    </motorConfigurations>
+    <exhaustEffects>
+      <exhaustEffect node="exhaustPartical" filename="$data/effects/exhaust/exhaust.i3d" minRpmColor="0.9 0.9 0.9 0.1" maxRpmColor="0.9 0.9 0.9 0.4" minRpmScale="0.05" maxRpmScale="0.5" />
+    </exhaustEffects>
+    <motorStartDuration>5022</motorStartDuration>
+    <dashboards>
+      <dashboard displayType="TEXT" valueType="rpm" node="numbersRPM" textSize="0.012" textMask="0000" font="GENERIC" groups="MOTOR_ACTIVE" textAlignment="CENTER" />
+      <dashboard displayType="TEXT" valueType="speed" node="numbersSpeed" textSize="0.011" textMask="00.0" font="GENERIC" groups="MOTOR_POST" textAlignment="CENTER" />
+      <dashboard displayType="TEXT" valueType="gear" node="numbersGear" textMask="00" textSize="0.012" font="GENERIC" groups="MOTOR_ACTIVE" textAlignment="CENTER" />
+      <dashboard displayType="ROT" rotAxis="3" groups="MOTOR_ACTIVE" node="r3dNeedleTemp" valueType="motorTemperature" minValueRot="40" maxValueRot="120" minRot="53" maxRot="-53" />
+      <dashboard displayType="ROT" rotAxis="3" groups="MOTOR_ACTIVE" node="r3dNeedleSpeed" valueType="speed" minValueRot="0" maxValueRot="70" minRot="126" maxRot="-126" />
+      <dashboard displayType="ROT" rotAxis="3" groups="MOTOR_ACTIVE" node="r3dNeedleRPM" valueType="rpm" minValueRot="0" maxValueRot="3000" minRot="126" maxRot="-126" />
+    </dashboards>
+  </motorized>
+  <drivable>
+    <steeringWheel node="steeringWheel" indoorRotation="540" outdoorRotation="50" />
+    <dashboards>
+      <dashboard displayType="ROT" valueType="decelerationAxis" node="brakePedal" minRot="0 0 0" maxRot="-15 0 0" doInterpolation="true" groups="MOTOR_ACTIVE" />
+      <dashboard displayType="ROT" valueType="accelerationAxis" node="gasPedal" minRot="0 0 0" maxRot="15 0 0" doInterpolation="true" groups="MOTOR_ACTIVE" />
+      <dashboard displayType="ROT" groups="MOTOR_ACTIVE" node="r3dDriveLever" valueType="accelerationAxis" minRot="0 0 0" maxRot="11 0 0" doInterpolation="true" interpolationSpeed="3" />
+      <dashboard displayType="ROT" groups="MOTOR_ACTIVE" node="r3dHandThrottle" valueType="cruiseControlActive" minRot="-34 0 0" maxRot="0 0 0" doInterpolation="true" interpolationSpeed="0.5" />
+    </dashboards>
+  </drivable>
+  <licensePlates>
+    <licensePlate node="licensePlateFront" position="FRONT" preferedType="SQUARISH" placementArea="0.18 0.26 0.10 0.26" />
+    <licensePlate node="licensePlateBack" position="BACK" preferedType="ELONGATED" placementArea="0.2 0.26 0.2 0.26" />
+  </licensePlates>
+  <animations>
+    <animation name="wiperFrontAnimation">
+      <part node="wiperFront" startTime="0.0" endTime="1.2" startRot="0 0 -78" endRot="0 0 78" />
+      <sound template="wiper1" startTime="0" endTime="1.2" direction="1" volumeScale="1.5" pitchScale="0.6" fadeOut="0.1" linkNode="wiperFront" />
+      <sound template="wiper2" startTime="0" endTime="1.2" direction="-1" volumeScale="1.5" pitchScale="0.6" fadeOut="0.1" linkNode="wiperFront" />
+    </animation>
+    <animation name="wiperBackAnimation">
+      <part node="wiperBack" startTime="0.0" endTime="1" startRot="0 0 -76" endRot="0 0 76" />
+      <sound template="wiper1" startTime="0" endTime="1" direction="1" volumeScale="0.7" pitchScale="1" fadeOut="0.1" linkNode="wiperBack" />
+      <sound template="wiper2" startTime="0" endTime="1" direction="-1" volumeScale="0.7" pitchScale="1" fadeOut="0.1" linkNode="wiperBack" />
+    </animation>
+  </animations>
+  <cylindered>
+    <movingTools>
+      <movingTool node="attacherJointFrontArmBottom">
+        <dependentPart node="lowerLinkFrontMeasurement" />
+        <dependentPart node="bottomArmFrontHydraulic" />
+      </movingTool>
+      <movingTool node="attacherJointBackArmBottom">
+        <dependentPart node="attacherJointBackArmMain" />
+      </movingTool>
+    </movingTools>
+    <movingParts>
+      <movingPart node="axisFrontRightHydraulic" referencePoint="axisFrontRightHydraulicRef" referenceFrame="axisFrontRightHydraulicRef" isActiveDirty="true" maxUpdateDistance="50">
+        <translatingPart node="axisFrontRightHydraulicPunch" />
+      </movingPart>
+      <movingPart node="axisFrontLeftHydraulic" referencePoint="axisFrontLeftHydraulicRef" referenceFrame="axisFrontLeftHydraulicRef" isActiveDirty="true" maxUpdateDistance="50">
+        <translatingPart node="axisFrontLeftHydraulicPunch" />
+      </movingPart>
+      <movingPart node="bottomArmFrontHydraulic" referencePoint="bottomArmFrontHydraulicRef" referenceFrame="bottomArmFrontHydraulicRef">
+        <translatingPart node="bottomArmFrontHydraulicPunch" />
+      </movingPart>
+      <movingPart node="steeringBarRight" referencePoint="steeringBarRightRef" referenceFrame="steeringBarRightRef" isActiveDirty="true" maxUpdateDistance="50" />
+      <movingPart node="steeringBarLeft" referencePoint="steeringBarLeftRef" referenceFrame="steeringBarLeftRef" isActiveDirty="true" maxUpdateDistance="50" />
+      <movingPart node="steeringBarBackRight" referencePoint="steeringBarBackRightRef" referenceFrame="steeringBarBackRightRef" isActiveDirty="true" maxUpdateDistance="50" scaleZ="true" />
+      <movingPart node="steeringBarBackLeft" referencePoint="steeringBarBackLeftRef" referenceFrame="steeringBarBackLeftRef" isActiveDirty="true" maxUpdateDistance="50" scaleZ="true" />
+      <movingPart node="stabilizerFrontLeft" referencePoint="stabilizerFrontLeftRef" referenceFrame="stabilizerFrontLeftRef" isActiveDirty="true" maxUpdateDistance="50" />
+      <movingPart node="stabilizerFrontRight" referencePoint="stabilizerFrontRightRef" referenceFrame="stabilizerFrontRightRef" isActiveDirty="true" maxUpdateDistance="50" />
+      <movingPart node="stabiliserBackLeft" referencePoint="stabilizerBackLeftRef" referenceFrame="stabilizerBackLeftRef" isActiveDirty="true" maxUpdateDistance="50" />
+      <movingPart node="stabiliserBackRight" referencePoint="stabilizerBackRightRef" referenceFrame="stabilizerBackRightRef" isActiveDirty="true" maxUpdateDistance="50" />
+      <movingPart node="stabiliserTopBackLeft" referencePoint="stabilizerTopBackLeftRef" referenceFrame="stabilizerTopBackLeftRef" isActiveDirty="true" maxUpdateDistance="50" />
+      <movingPart node="stabiliserTopBackRight" referencePoint="stabilizerTopBackRightRef" referenceFrame="stabilizerTopBackRightRef" isActiveDirty="true" maxUpdateDistance="50" />
+      <movingPart node="lowerLinkFrontMeasurement" referencePoint="lowerLinkFrontMeasurementRef" referenceFrame="lowerLinkFrontMeasurementRef" scaleZ="true" />
+      <movingPart node="attacherJointBackArmMain" referencePoint="attacherJointBackArmMainRef" localReferencePoint="attacherJointBackArmMainLocalRef" referenceFrame="attacherJointBackArmMainRefFrame" limitedAxis="1">
+        <dependentPart node="mainArmHyd" />
+        <dependentPart node="bottomArmHydraulicLeft" />
+        <dependentPart node="bottomArmHydraulicRight" />
+        <dependentPart node="attacherJointBackArmMainPartLeft" />
+        <dependentPart node="attacherJointBackArmMainPartRight" />
+      </movingPart>
+      <movingPart node="mainArmHyd" referencePoint="mainArmHydraulicRef" referenceFrame="mainArmHydraulicRef" isActiveDirty="true" maxUpdateDistance="10">
+        <translatingPart node="mainArmHydPunch" />
+      </movingPart>
+      <movingPart node="attacherJointBackArmMainPartLeft" referenceFrame="attacherJointBackArmMainPartLeftRef" referencePoint="attacherJointBackArmMainPartLeftRef" />
+      <movingPart node="attacherJointBackArmMainPartRight" referenceFrame="attacherJointBackArmMainPartRightRef" referencePoint="attacherJointBackArmMainPartRightRef" />
+      <movingPart node="gasPedalPart" referencePoint="gasPedalPartRef" referenceFrame="gasPedalPartRef" isActiveDirty="true" maxUpdateDistance="50" />
+      <movingPart node="bottomArmHydraulicLeft" referencePoint="bottomArmHydraulicLeftRef" referenceFrame="bottomArmHydraulicLeftRef" doDirectionAlignment="false" doInversedLineAlignment="true">
+        <orientationLine>
+          <lineNode node="bottomArmHydraulicLeftLineStart" />
+          <lineNode node="bottomArmHydraulicLeftLineEnd" />
+        </orientationLine>
+        <dependentPart node="bottomArmHydraulicLeftPunch" />
+      </movingPart>
+      <movingPart node="bottomArmHydraulicLeftPunch" referencePoint="bottomArmHydraulicLeftPunchRef" referenceFrame="bottomArmHydraulicLeftPunchRefFrame" />
+      <movingPart node="bottomArmHydraulicRight" referencePoint="bottomArmHydraulicRightRef" referenceFrame="bottomArmHydraulicRightRef" doDirectionAlignment="false" doInversedLineAlignment="true">
+        <orientationLine>
+          <lineNode node="bottomArmHydraulicRightLineStart" />
+          <lineNode node="bottomArmHydraulicRightLineEnd" />
+        </orientationLine>
+        <dependentPart node="bottomArmHydraulicRightPunch" />
+      </movingPart>
+      <movingPart node="bottomArmHydraulicRightPunch" referencePoint="bottomArmHydraulicRightPunchRef" referenceFrame="bottomArmHydraulicRightPunchRefFrame" />
+    </movingParts>
+  </cylindered>
+  <wipers>
+    <wiper animName="wiperFrontAnimation">
+      <state animSpeed="0.75" animPause="2.0" />
+      <state animSpeed="0.75" animPause="0.0" />
+      <state animSpeed="1.10" animPause="0.0" />
+    </wiper>
+    <wiper animName="wiperBackAnimation">
+      <state animSpeed="1.0" animPause="2.0" />
+    </wiper>
+  </wipers>
+  <suspensions>
+    <suspension node="seat" weight="150" minTranslation="-0.05 -0.15 0.0" maxTranslation="0.05 0.15 0.0" suspensionParametersX="20 4" suspensionParametersY="5 1" suspensionParametersZ="20 4" />
+    <suspension useCharacterTorso="true" weight="90" minRotation="0 -5 -5" maxRotation="0 5 5" suspensionParametersY="7 1" suspensionParametersZ="7 1" />
+  </suspensions>
+  <fillUnit>
+    <fillUnitConfigurations>
+      <fillUnitConfiguration>
+        <fillUnits>
+          <fillUnit unitTextOverride="$l10n_unit_literShort" showOnHud="false" showInShop="false" fillTypes="diesel" capacity="390">
+            <dashboard displayType="ROT" rotAxis="3" groups="MOTOR_ACTIVE" node="r3dNeedleFuel" valueType="fillLevel" minValueRot="0" maxValueRot="390" minRot="65" maxRot="-65" />
+            <exactFillRootNode node="exactFillRootNodeFuel" />
+          </fillUnit>
+          <fillUnit unitTextOverride="$l10n_unit_literShort" showOnHud="false" showInShop="false" showOnInfoHud="false" fillTypes="def" capacity="45">
+            <dashboard displayType="ROT" rotAxis="3" groups="MOTOR_ACTIVE" node="r3dNeedleAdblue" valueType="fillLevel" minValueRot="0" maxValueRot="45" minRot="53" maxRot="-53" />
+          </fillUnit>
+          <fillUnit unitTextOverride="$l10n_unit_literShort" showOnHud="false" showInShop="false" showOnInfoHud="false" fillTypes="air" capacity="3000">
+            <dashboard displayType="ROT" rotAxis="3" groups="MOTOR_ACTIVE" node="r3dNeedleAir" valueType="fillLevel" minValueRot="0" maxValueRot="3000" minRot="110" maxRot="-110" />
+          </fillUnit>
+        </fillUnits>
+      </fillUnitConfiguration>
+    </fillUnitConfigurations>
+  </fillUnit>
+  <dashboard>
+    <groups>
+      <group name="MOTOR_STARTING" isMotorStarting="true" />
+      <group name="MOTOR_ACTIVE" isMotorStarting="true" isMotorRunning="true" />
+      <group name="MOTOR_POST" isMotorStarting="false" isMotorRunning="true" />
+    </groups>
+    <default>
+      <dashboard displayType="EMITTER" node="r3dSteeringScale" idleValue="0" intensity="0.1" groups="MOTOR_ACTIVE" />
+      <dashboard displayType="EMITTER" node="r3dSignalPark" idleValue="-1" emitColor="RED" groups="MOTOR_STARTING" />
+    </default>
+  </dashboard>
+  <ai>
+    <agent width="2.7" length="5.5" height="3.3" lengthOffset="0.25" frontOffset="1.69" />
+    <collisionTrigger useSize="true" />
+  </ai>
+  <foliageBending>
+    <bendingNode minX="-1.22" maxX="1.22" minZ="0.65" maxZ="2.3" yOffset="0.55" />
+    <bendingNode minX="-1.22" maxX="1.22" minZ="-2.3" maxZ="-0.7" yOffset="0.55" />
+    <bendingNode minX="-1.25" maxX="1.25" minZ="-0.7" maxZ="0.65" yOffset="0.55" />
+    <bendingNode minX="-0.4" maxX="0.4" minZ="2.3" maxZ="2.75" yOffset="0.55" />
+  </foliageBending>
+  <cropSensor>
+    <cropSensorConfigurations isYesNoOption="true">
+      <cropSensorConfiguration name="$l10n_configuration_valueNo" price="0" />
+      <cropSensorConfiguration name="$l10n_configuration_valueYes" price="14950">
+        <sensorLinkNode node="cropSensorTop" type="SENSOR_TOP" />
+        <sensorLinkNode node="cropSensorLeft" type="SENSOR_LEFT" rotation="0 0 90">
+          <rotationNode rotation="-30 0 0" />
+        </sensorLinkNode>
+        <sensorLinkNode node="cropSensorRight" type="SENSOR_RIGHT" rotation="0 0 90">
+          <rotationNode rotation="30 0 0" />
+        </sensorLinkNode>
+      </cropSensorConfiguration>
+    </cropSensorConfigurations>
+  </cropSensor>
+  <wearable wearDuration="480" workMultiplier="5" fieldMultiplier="2" />
+  <washable dirtDuration="90" washDuration="1" workMultiplier="3" fieldMultiplier="3.5" />
+  <i3dMappings>
+    <i3dMapping id="fwLack637" node="0&gt;0|16|1|0|0|0" />
+    <i3dMapping id="fwLack1023" node="0&gt;0|16|1|0|0|7" />
+    <i3dMapping id="fwLack1024" node="0&gt;0|16|1|0|0|8" />
+    <i3dMapping id="fwLack1025" node="0&gt;0|16|1|0|0|9" />
+    <i3dMapping id="fwLack1026" node="0&gt;0|16|1|0|0|10" />
+    <i3dMapping id="fwLack1027" node="0&gt;0|16|1|0|0|11" />
+    <i3dMapping id="fwLack638" node="0&gt;0|16|1|0|0|1" />
+    <i3dMapping id="fwLack1028" node="0&gt;0|16|1|0|0|12" />
+    <i3dMapping id="fwLack1029" node="0&gt;0|16|1|0|0|13" />
+    <i3dMapping id="fwLack1030" node="0&gt;0|16|1|0|0|14" />
+    <i3dMapping id="fwLack1031" node="0&gt;0|16|1|0|0|15" />
+    <i3dMapping id="fwLack1032" node="0&gt;0|16|1|0|0|16" />
+    <i3dMapping id="fwLack888" node="0&gt;0|16|1|0|1|0" />
+    <i3dMapping id="fwLack1033" node="0&gt;0|16|1|0|1|3" />
+    <i3dMapping id="fwLack1034" node="0&gt;0|16|1|0|1|4" />
+    <i3dMapping id="fwLack1035" node="0&gt;0|16|1|0|1|5" />
+    <i3dMapping id="fwLack1036" node="0&gt;0|16|1|0|1|6" />
+    <i3dMapping id="fwLack1037" node="0&gt;0|16|1|0|1|7" />
+    <i3dMapping id="fwLack889" node="0&gt;0|16|1|0|1|1" />
+    <i3dMapping id="fwLack1038" node="0&gt;0|16|1|0|1|8" />
+    <i3dMapping id="fwLack1039" node="0&gt;0|16|1|0|1|9" />
+    <i3dMapping id="fwLack1040" node="0&gt;0|16|1|0|1|10" />
+    <i3dMapping id="fwLack1041" node="0&gt;0|16|1|0|1|11" />
+    <i3dMapping id="fwLack1042" node="0&gt;0|16|1|0|1|12" />
+    <i3dMapping id="fwLack629" node="0&gt;0|16|2|0|0|0" />
+    <i3dMapping id="fwLack1043" node="0&gt;0|16|2|0|0|7" />
+    <i3dMapping id="fwLack1044" node="0&gt;0|16|2|0|0|8" />
+    <i3dMapping id="fwLack1045" node="0&gt;0|16|2|0|0|9" />
+    <i3dMapping id="fwLack1046" node="0&gt;0|16|2|0|0|10" />
+    <i3dMapping id="fwLack1047" node="0&gt;0|16|2|0|0|11" />
+    <i3dMapping id="fwLack630" node="0&gt;0|16|2|0|0|1" />
+    <i3dMapping id="fwLack1048" node="0&gt;0|16|2|0|0|12" />
+    <i3dMapping id="fwLack1049" node="0&gt;0|16|2|0|0|13" />
+    <i3dMapping id="fwLack1050" node="0&gt;0|16|2|0|0|14" />
+    <i3dMapping id="fwLack1051" node="0&gt;0|16|2|0|0|15" />
+    <i3dMapping id="fwLack1052" node="0&gt;0|16|2|0|0|16" />
+    <i3dMapping id="fwLack884" node="0&gt;0|16|2|0|1|0" />
+    <i3dMapping id="fwLack1053" node="0&gt;0|16|2|0|1|3" />
+    <i3dMapping id="fwLack1054" node="0&gt;0|16|2|0|1|4" />
+    <i3dMapping id="fwLack1055" node="0&gt;0|16|2|0|1|5" />
+    <i3dMapping id="fwLack1056" node="0&gt;0|16|2|0|1|6" />
+    <i3dMapping id="fwLack1057" node="0&gt;0|16|2|0|1|7" />
+    <i3dMapping id="fwLack885" node="0&gt;0|16|2|0|1|1" />
+    <i3dMapping id="fwLack1058" node="0&gt;0|16|2|0|1|8" />
+    <i3dMapping id="fwLack1059" node="0&gt;0|16|2|0|1|9" />
+    <i3dMapping id="fwLack1060" node="0&gt;0|16|2|0|1|10" />
+    <i3dMapping id="fwLack1061" node="0&gt;0|16|2|0|1|11" />
+    <i3dMapping id="fwLack1062" node="0&gt;0|16|2|0|1|12" />
+    <i3dMapping id="fwLack601" node="0&gt;0|20|2" />
+    <i3dMapping id="fwLack1063" node="0&gt;0|20|4" />
+    <i3dMapping id="fwLack1064" node="0&gt;0|20|5" />
+    <i3dMapping id="fwLack1065" node="0&gt;0|20|6" />
+    <i3dMapping id="fwLack1066" node="0&gt;0|20|7" />
+    <i3dMapping id="fwLack1067" node="0&gt;0|20|8" />
+    <i3dMapping id="fwLack605" node="0&gt;0|21|1" />
+    <i3dMapping id="fwLack1068" node="0&gt;0|21|2" />
+    <i3dMapping id="fwLack1069" node="0&gt;0|21|3" />
+    <i3dMapping id="fwLack1070" node="0&gt;0|21|4" />
+    <i3dMapping id="fwLack1071" node="0&gt;0|21|5" />
+    <i3dMapping id="fwLack1072" node="0&gt;0|21|6" />
+    <i3dMapping id="fwLack607" node="0&gt;0|22|0" />
+    <i3dMapping id="fwLack1073" node="0&gt;0|22|3" />
+    <i3dMapping id="fwLack1074" node="0&gt;0|22|4" />
+    <i3dMapping id="fwLack1075" node="0&gt;0|22|5" />
+    <i3dMapping id="fwLack1076" node="0&gt;0|22|6" />
+    <i3dMapping id="fwLack1077" node="0&gt;0|22|7" />
+    <i3dMapping id="fwLack612" node="0&gt;0|23|1" />
+    <i3dMapping id="fwLack1078" node="0&gt;0|23|7" />
+    <i3dMapping id="fwLack1079" node="0&gt;0|23|8" />
+    <i3dMapping id="fwLack1080" node="0&gt;0|23|9" />
+    <i3dMapping id="fwLack1081" node="0&gt;0|23|10" />
+    <i3dMapping id="fwLack1082" node="0&gt;0|23|11" />
+    <i3dMapping id="fwLack613" node="0&gt;0|23|2" />
+    <i3dMapping id="fwLack1083" node="0&gt;0|23|12" />
+    <i3dMapping id="fwLack1084" node="0&gt;0|23|13" />
+    <i3dMapping id="fwLack1085" node="0&gt;0|23|14" />
+    <i3dMapping id="fwLack1086" node="0&gt;0|23|15" />
+    <i3dMapping id="fwLack1087" node="0&gt;0|23|16" />
+    <i3dMapping id="fwLack615" node="0&gt;0|23|4" />
+    <i3dMapping id="fwLack1088" node="0&gt;0|23|17" />
+    <i3dMapping id="fwLack1089" node="0&gt;0|23|18" />
+    <i3dMapping id="fwLack1090" node="0&gt;0|23|19" />
+    <i3dMapping id="fwLack1091" node="0&gt;0|23|20" />
+    <i3dMapping id="fwLack1092" node="0&gt;0|23|21" />
+    <i3dMapping id="fwLack645" node="0&gt;0|27|0" />
+    <i3dMapping id="fwLack1093" node="0&gt;0|27|4" />
+    <i3dMapping id="fwLack1094" node="0&gt;0|27|5" />
+    <i3dMapping id="fwLack1095" node="0&gt;0|27|6" />
+    <i3dMapping id="fwLack1096" node="0&gt;0|27|7" />
+    <i3dMapping id="fwLack1097" node="0&gt;0|27|8" />
+    <i3dMapping id="fwLack646" node="0&gt;0|27|1" />
+    <i3dMapping id="fwLack1098" node="0&gt;0|27|9" />
+    <i3dMapping id="fwLack1099" node="0&gt;0|27|10" />
+    <i3dMapping id="fwLack1100" node="0&gt;0|27|11" />
+    <i3dMapping id="fwLack1101" node="0&gt;0|27|12" />
+    <i3dMapping id="fwLack1102" node="0&gt;0|27|13" />
+    <i3dMapping id="fwLack653" node="0&gt;0|29|0" />
+    <i3dMapping id="fwLack1103" node="0&gt;0|29|2" />
+    <i3dMapping id="fwLack1104" node="0&gt;0|29|3" />
+    <i3dMapping id="fwLack1105" node="0&gt;0|29|4" />
+    <i3dMapping id="fwLack1106" node="0&gt;0|29|5" />
+    <i3dMapping id="fwLack1107" node="0&gt;0|29|6" />
+    <i3dMapping id="fwLack654" node="0&gt;0|29|1" />
+    <i3dMapping id="fwLack1108" node="0&gt;0|29|7" />
+    <i3dMapping id="fwLack1109" node="0&gt;0|29|8" />
+    <i3dMapping id="fwLack1110" node="0&gt;0|29|9" />
+    <i3dMapping id="fwLack1111" node="0&gt;0|29|10" />
+    <i3dMapping id="fwLack1112" node="0&gt;0|29|11" />
+    <i3dMapping id="fwLack656" node="0&gt;0|30|0" />
+    <i3dMapping id="fwLack1113" node="0&gt;0|30|4" />
+    <i3dMapping id="fwLack1114" node="0&gt;0|30|5" />
+    <i3dMapping id="fwLack1115" node="0&gt;0|30|6" />
+    <i3dMapping id="fwLack1116" node="0&gt;0|30|7" />
+    <i3dMapping id="fwLack1117" node="0&gt;0|30|8" />
+    <i3dMapping id="fwLack657" node="0&gt;0|30|1" />
+    <i3dMapping id="fwLack1118" node="0&gt;0|30|9" />
+    <i3dMapping id="fwLack1119" node="0&gt;0|30|10" />
+    <i3dMapping id="fwLack1120" node="0&gt;0|30|11" />
+    <i3dMapping id="fwLack1121" node="0&gt;0|30|12" />
+    <i3dMapping id="fwLack1122" node="0&gt;0|30|13" />
+    <i3dMapping id="fwLack661" node="0&gt;0|31|0" />
+    <i3dMapping id="fwLack1123" node="0&gt;0|31|12" />
+    <i3dMapping id="fwLack1124" node="0&gt;0|31|13" />
+    <i3dMapping id="fwLack1125" node="0&gt;0|31|14" />
+    <i3dMapping id="fwLack1126" node="0&gt;0|31|15" />
+    <i3dMapping id="fwLack1127" node="0&gt;0|31|16" />
+    <i3dMapping id="fwLack663" node="0&gt;0|31|2" />
+    <i3dMapping id="fwLack1128" node="0&gt;0|31|17" />
+    <i3dMapping id="fwLack1129" node="0&gt;0|31|18" />
+    <i3dMapping id="fwLack1130" node="0&gt;0|31|19" />
+    <i3dMapping id="fwLack1131" node="0&gt;0|31|20" />
+    <i3dMapping id="fwLack1132" node="0&gt;0|31|21" />
+    <i3dMapping id="fwLack664" node="0&gt;0|31|3" />
+    <i3dMapping id="fwLack1133" node="0&gt;0|31|22" />
+    <i3dMapping id="fwLack1134" node="0&gt;0|31|23" />
+    <i3dMapping id="fwLack1135" node="0&gt;0|31|24" />
+    <i3dMapping id="fwLack1136" node="0&gt;0|31|25" />
+    <i3dMapping id="fwLack1137" node="0&gt;0|31|26" />
+    <i3dMapping id="fwLack665" node="0&gt;0|31|4" />
+    <i3dMapping id="fwLack1138" node="0&gt;0|31|27" />
+    <i3dMapping id="fwLack1139" node="0&gt;0|31|28" />
+    <i3dMapping id="fwLack1140" node="0&gt;0|31|29" />
+    <i3dMapping id="fwLack1141" node="0&gt;0|31|30" />
+    <i3dMapping id="fwLack1142" node="0&gt;0|31|31" />
+    <i3dMapping id="fwLack666" node="0&gt;0|31|5" />
+    <i3dMapping id="fwLack1143" node="0&gt;0|31|32" />
+    <i3dMapping id="fwLack1144" node="0&gt;0|31|33" />
+    <i3dMapping id="fwLack1145" node="0&gt;0|31|34" />
+    <i3dMapping id="fwLack1146" node="0&gt;0|31|35" />
+    <i3dMapping id="fwLack1147" node="0&gt;0|31|36" />
+    <i3dMapping id="fwLack667" node="0&gt;0|31|6" />
+    <i3dMapping id="fwLack1148" node="0&gt;0|31|37" />
+    <i3dMapping id="fwLack1149" node="0&gt;0|31|38" />
+    <i3dMapping id="fwLack1150" node="0&gt;0|31|39" />
+    <i3dMapping id="fwLack1151" node="0&gt;0|31|40" />
+    <i3dMapping id="fwLack1152" node="0&gt;0|31|41" />
+    <i3dMapping id="fwLack672" node="0&gt;0|31|11" />
+    <i3dMapping id="fwLack1153" node="0&gt;0|31|42" />
+    <i3dMapping id="fwLack1154" node="0&gt;0|31|43" />
+    <i3dMapping id="fwLack1155" node="0&gt;0|31|44" />
+    <i3dMapping id="fwLack1156" node="0&gt;0|31|45" />
+    <i3dMapping id="fwLack1157" node="0&gt;0|31|46" />
+    <i3dMapping id="fwLack674" node="0&gt;0|32|0" />
+    <i3dMapping id="fwLack1158" node="0&gt;0|32|2" />
+    <i3dMapping id="fwLack1159" node="0&gt;0|32|3" />
+    <i3dMapping id="fwLack1160" node="0&gt;0|32|4" />
+    <i3dMapping id="fwLack1161" node="0&gt;0|32|5" />
+    <i3dMapping id="fwLack1162" node="0&gt;0|32|6" />
+    <i3dMapping id="fwLack677" node="0&gt;0|33|0" />
+    <i3dMapping id="fwLack1163" node="0&gt;0|33|2" />
+    <i3dMapping id="fwLack1164" node="0&gt;0|33|3" />
+    <i3dMapping id="fwLack1165" node="0&gt;0|33|4" />
+    <i3dMapping id="fwLack1166" node="0&gt;0|33|5" />
+    <i3dMapping id="fwLack1167" node="0&gt;0|33|6" />
+    <i3dMapping id="fwLack680" node="0&gt;0|34|0" />
+    <i3dMapping id="fwLack1168" node="0&gt;0|34|2" />
+    <i3dMapping id="fwLack1169" node="0&gt;0|34|3" />
+    <i3dMapping id="fwLack1170" node="0&gt;0|34|4" />
+    <i3dMapping id="fwLack1171" node="0&gt;0|34|5" />
+    <i3dMapping id="fwLack1172" node="0&gt;0|34|6" />
+    <i3dMapping id="fwLack683" node="0&gt;0|35|0" />
+    <i3dMapping id="fwLack1173" node="0&gt;0|35|2" />
+    <i3dMapping id="fwLack1174" node="0&gt;0|35|3" />
+    <i3dMapping id="fwLack1175" node="0&gt;0|35|4" />
+    <i3dMapping id="fwLack1176" node="0&gt;0|35|5" />
+    <i3dMapping id="fwLack1177" node="0&gt;0|35|6" />
+    <i3dMapping id="fwLack880" node="0&gt;0|59|1" />
+    <i3dMapping id="fwLack1178" node="0&gt;0|59|4" />
+    <i3dMapping id="fwLack1179" node="0&gt;0|59|5" />
+    <i3dMapping id="fwLack1180" node="0&gt;0|59|6" />
+    <i3dMapping id="fwLack1181" node="0&gt;0|59|7" />
+    <i3dMapping id="fwLack1182" node="0&gt;0|59|8" />
+    <i3dMapping id="fwLack881" node="0&gt;0|59|2" />
+    <i3dMapping id="fwLack1183" node="0&gt;0|59|9" />
+    <i3dMapping id="fwLack1184" node="0&gt;0|59|10" />
+    <i3dMapping id="fwLack1185" node="0&gt;0|59|11" />
+    <i3dMapping id="fwLack1186" node="0&gt;0|59|12" />
+    <i3dMapping id="fwLack1187" node="0&gt;0|59|13" />
+    <i3dMapping id="r3dLowLamps" node="0&gt;0|36|6" />
+    <i3dMapping id="r3dLeftFrontLow" node="0&gt;0|2|2|0|4" />
+    <i3dMapping id="r3dRightFrontLow" node="0&gt;0|2|2|0|5" />
+    <i3dMapping id="r3dRightBackLow" node="0&gt;0|2|2|0|6" />
+    <i3dMapping id="r3dLeftBackLow" node="0&gt;0|2|2|0|7" />
+    <i3dMapping id="r3dWorkFront" node="0&gt;0|42|8" />
+    <i3dMapping id="r3dWorkRear" node="0&gt;0|42|9" />
+    <i3dMapping id="r3dTop" node="0&gt;0|42|22" />
+    <i3dMapping id="r3dAux" node="0&gt;0|42|23" />
+    <i3dMapping id="r3dTail" node="0&gt;0|42|19" />
+    <i3dMapping id="r3dBrake" node="0&gt;0|42|20" />
+    <i3dMapping id="r3dTurnLeft" node="0&gt;0|42|24" />
+    <i3dMapping id="r3dTurnRight" node="0&gt;0|42|14" />
+    <i3dMapping id="r3dNeedleSpeed" node="0&gt;0|46|0" />
+    <i3dMapping id="r3dNeedleRPM" node="0&gt;0|47|0" />
+    <i3dMapping id="r3dNeedleTemp" node="0&gt;0|48|0" />
+    <i3dMapping id="r3dNeedleFuel" node="0&gt;0|49|0" />
+    <i3dMapping id="r3dNeedleAdblue" node="0&gt;0|50|0" />
+    <i3dMapping id="r3dNeedleAir" node="0&gt;0|51|0" />
+    <i3dMapping id="r3dGlowSeitenpultdialPrint" node="0&gt;0|10|3|3|12|0" />
+    <i3dMapping id="r3dGlowInstrumentedialPrint" node="0&gt;0|45|7|0" />
+    <i3dMapping id="r3dGlowInstrumentewarn" node="0&gt;0|45|8|0" />
+    <i3dMapping id="r3dGlowInstrumentegreenBand" node="0&gt;0|45|9|0" />
+    <i3dMapping id="r3dGlowZeigerSpeedpointer" node="0&gt;0|46|0|0" />
+    <i3dMapping id="r3dGlowZeigerRPMochre" node="0&gt;0|47|0|0" />
+    <i3dMapping id="r3dGlowZeigerTemppointer" node="0&gt;0|48|0|0" />
+    <i3dMapping id="r3dGlowZeigerFuelpointer" node="0&gt;0|49|0|0" />
+    <i3dMapping id="r3dGlowZeigerAdbluepointer" node="0&gt;0|50|0|0" />
+    <i3dMapping id="r3dGlowZeigerAirpointer" node="0&gt;0|51|0|0" />
+    <i3dMapping id="r3dcabLeft" node="0&gt;0|54|3" />
+    <i3dMapping id="r3dcabDipped" node="0&gt;0|54|5" />
+    <i3dMapping id="r3dcabRight" node="0&gt;0|54|6" />
+    <i3dMapping id="r3dcabBeam" node="0&gt;0|54|7" />
+    <i3dMapping id="r3dGlowHolmschalterdialPrint" node="0&gt;0|60|11|0" />
+    <i3dMapping id="r3dGlowDachradioreadout" node="0&gt;0|64|5|0" />
+    <i3dMapping id="r3dGlowDachradiodialPrint" node="0&gt;0|64|6|0" />
+    <i3dMapping id="r3dGlowDachradioochre" node="0&gt;0|64|7|0" />
+    <i3dMapping id="r3dGlowDachradioivory" node="0&gt;0|64|8|0" />
+    <i3dMapping id="r3dTyp180" node="0&gt;0|32" />
+    <i3dMapping id="r3dTyp210" node="0&gt;0|33" />
+    <i3dMapping id="r3dTyp235" node="0&gt;0|34" />
+    <i3dMapping id="r3dTyp320" node="0&gt;0|35" />
+    <i3dMapping id="r3dMassV500" node="0&gt;0|76" />
+    <i3dMapping id="r3dMassH500" node="0&gt;0|77" />
+    <i3dMapping id="r3dTow500" node="0&gt;0|78" />
+    <i3dMapping id="r3dBallastV500" node="0&gt;0|65" />
+    <i3dMapping id="r3dBallastH500" node="0&gt;0|66" />
+    <i3dMapping id="r3dMassV1000" node="0&gt;0|79" />
+    <i3dMapping id="r3dMassH1000" node="0&gt;0|80" />
+    <i3dMapping id="r3dTow1000" node="0&gt;0|81" />
+    <i3dMapping id="r3dBallastV1000" node="0&gt;0|67" />
+    <i3dMapping id="r3dBallastH1000" node="0&gt;0|68" />
+    <i3dMapping id="r3dMassV1500" node="0&gt;0|82" />
+    <i3dMapping id="r3dMassH1500" node="0&gt;0|83" />
+    <i3dMapping id="r3dTow1500" node="0&gt;0|84" />
+    <i3dMapping id="r3dBallastV1500" node="0&gt;0|69" />
+    <i3dMapping id="r3dBallastH1500" node="0&gt;0|70" />
+    <i3dMapping id="r3dSteeringDial" node="0&gt;0|75|0" />
+    <i3dMapping id="r3dRightGrip" node="0&gt;0|10|3|5|5" />
+    <i3dMapping id="r3dDriveLever" node="0&gt;0|10|3|5" />
+    <i3dMapping id="r3dHandThrottle" node="0&gt;0|10|3|4" />
+    <i3dMapping id="r3dSignalLeft" node="0&gt;0|71|0" />
+    <i3dMapping id="r3dSignalRight" node="0&gt;0|71|1" />
+    <i3dMapping id="r3dSignalRoad" node="0&gt;0|71|2" />
+    <i3dMapping id="r3dSignalBeam" node="0&gt;0|71|3" />
+    <i3dMapping id="r3dSignalHazard" node="0&gt;0|71|4" />
+    <i3dMapping id="r3dSignalPark" node="0&gt;0|71|5" />
+    <i3dMapping id="r3dSignalWorkFront" node="0&gt;0|71|6" />
+    <i3dMapping id="r3dSignalWorkRear" node="0&gt;0|71|7" />
+    <i3dMapping id="r3dSignalBeacon" node="0&gt;0|71|8" />
+    <i3dMapping id="r3dSteeringScale" node="0&gt;0|74|5" />
+    <i3dMapping id="mainComponent" node="0&gt;" />
+    <i3dMapping id="wheelBackLeftAxis" node="0&gt;0|0|0" />
+    <i3dMapping id="wheelBackLeft" node="0&gt;0|0|0|0" />
+    <i3dMapping id="steeringBarBackLeft" node="0&gt;0|0|0|1" />
+    <i3dMapping id="brakeRearLeft" node="0&gt;0|0|0|2" />
+    <i3dMapping id="wheelBackRightAxis" node="0&gt;0|0|1" />
+    <i3dMapping id="wheelBackRight" node="0&gt;0|0|1|0" />
+    <i3dMapping id="steeringBarBackRight" node="0&gt;0|0|1|1" />
+    <i3dMapping id="brakeRearRight" node="0&gt;0|0|1|2" />
+    <i3dMapping id="frontAxisJoint" node="0&gt;0|0|2" />
+    <i3dMapping id="steeringBarBackLeftRef" node="0&gt;0|0|3" />
+    <i3dMapping id="steeringBarBackRightRef" node="0&gt;0|0|4" />
+    <i3dMapping id="outdoorCameraTarget" node="0&gt;0|1|0" />
+    <i3dMapping id="outdoorCamera" node="0&gt;0|1|0|0" />
+    <i3dMapping id="indoorCamera" node="0&gt;0|1|1" />
+    <i3dMapping id="cameraRaycastNode1" node="0&gt;0|1|2" />
+    <i3dMapping id="cameraRaycastNode2" node="0&gt;0|1|3" />
+    <i3dMapping id="cameraRaycastNode3" node="0&gt;0|1|4" />
+    <i3dMapping id="shadowFocusBox" node="0&gt;0|1|5" />
+    <i3dMapping id="plateNumberLightBackLeft" node="0&gt;0|2|0|0" />
+    <i3dMapping id="plateNumberLightBackRight" node="0&gt;0|2|0|1" />
+    <i3dMapping id="beaconLightLeft" node="0&gt;0|2|0|2" />
+    <i3dMapping id="beaconLightRight" node="0&gt;0|2|0|3" />
+    <i3dMapping id="beaconLightLeft1" node="0&gt;0|2|0|4" />
+    <i3dMapping id="beaconLightRight1" node="0&gt;0|2|0|5" />
+    <i3dMapping id="beaconLightLeft2" node="0&gt;0|2|0|6" />
+    <i3dMapping id="beaconLightRight2" node="0&gt;0|2|0|7" />
+    <i3dMapping id="worklightWingLeft" node="0&gt;0|2|0|8" />
+    <i3dMapping id="worklightWingRight" node="0&gt;0|2|0|9" />
+    <i3dMapping id="worklightLowerLeft" node="0&gt;0|2|0|10" />
+    <i3dMapping id="worklightLowerRight" node="0&gt;0|2|0|11" />
+    <i3dMapping id="beaconStrobe1" node="0&gt;0|2|1|0|0" />
+    <i3dMapping id="beaconStrobe1Spot" node="0&gt;0|2|1|0|0|0" />
+    <i3dMapping id="beaconStrobe2" node="0&gt;0|2|1|0|1" />
+    <i3dMapping id="beaconStrobe2Spot" node="0&gt;0|2|1|0|1|0" />
+    <i3dMapping id="beaconStrobe3" node="0&gt;0|2|1|0|2" />
+    <i3dMapping id="beaconStrobe3Spot" node="0&gt;0|2|1|0|2|0" />
+    <i3dMapping id="beaconStrobe4" node="0&gt;0|2|1|0|3" />
+    <i3dMapping id="beaconStrobe4Spot" node="0&gt;0|2|1|0|3|0" />
+    <i3dMapping id="beaconStrobe5" node="0&gt;0|2|1|0|4" />
+    <i3dMapping id="beaconStrobe5Spot" node="0&gt;0|2|1|0|4|0" />
+    <i3dMapping id="beaconStrobe6" node="0&gt;0|2|1|0|5" />
+    <i3dMapping id="beaconStrobe6Spot" node="0&gt;0|2|1|0|5|0" />
+    <i3dMapping id="worklightBackLow" node="0&gt;0|2|2|0|0" />
+    <i3dMapping id="worklightFrontLow" node="0&gt;0|2|2|0|1" />
+    <i3dMapping id="highBeamLow" node="0&gt;0|2|2|0|2" />
+    <i3dMapping id="frontLightLow" node="0&gt;0|2|2|0|3" />
+    <i3dMapping id="frontLightHighBottom" node="0&gt;0|2|2|1|0" />
+    <i3dMapping id="frontLightHighTop" node="0&gt;0|2|2|1|1" />
+    <i3dMapping id="highBeamHighBottom" node="0&gt;0|2|2|1|2" />
+    <i3dMapping id="worklightBottomHigh" node="0&gt;0|2|2|1|3" />
+    <i3dMapping id="worklightTopHigh" node="0&gt;0|2|2|1|4" />
+    <i3dMapping id="worklightBackTopHigh" node="0&gt;0|2|2|1|5" />
+    <i3dMapping id="numberPlateLight" node="0&gt;0|2|2|1|6" />
+    <i3dMapping id="backLightsHigh" node="0&gt;0|2|2|1|7" />
+    <i3dMapping id="turnLightLeftFront" node="0&gt;0|2|2|1|8" />
+    <i3dMapping id="turnLightRightFront" node="0&gt;0|2|2|1|9" />
+    <i3dMapping id="turnLightRightBack" node="0&gt;0|2|2|1|10" />
+    <i3dMapping id="turnLightLeftBack" node="0&gt;0|2|2|1|11" />
+    <i3dMapping id="exitPoint" node="0&gt;0|3" />
+    <i3dMapping id="exitPointPassenger" node="0&gt;0|4" />
+    <i3dMapping id="exhaustPartical" node="0&gt;0|5" />
+    <i3dMapping id="licensePlateFront" node="0&gt;0|6" />
+    <i3dMapping id="licensePlateBack" node="0&gt;0|7" />
+    <i3dMapping id="steeringWheel" node="0&gt;0|8|0|0" />
+    <i3dMapping id="player_leftHand" node="0&gt;0|8|0|0|0" />
+    <i3dMapping id="attacherJointBackRot" node="0&gt;0|9|0|0" />
+    <i3dMapping id="attacherJointBackRot2" node="0&gt;0|9|0|0|0" />
+    <i3dMapping id="attacherJointBack" node="0&gt;0|9|0|0|0|0" />
+    <i3dMapping id="attacherJointBackArmBottom" node="0&gt;0|9|0|1" />
+    <i3dMapping id="attacherJointBackArmBottomTrans" node="0&gt;0|9|0|1|0" />
+    <i3dMapping id="attacherJointBackArmBottomRight" node="0&gt;0|9|0|1|1" />
+    <i3dMapping id="attacherJointBackArmBottomRightRef" node="0&gt;0|9|0|1|1|0" />
+    <i3dMapping id="attacherJointBackArmMainPartRightRef" node="0&gt;0|9|0|1|1|1" />
+    <i3dMapping id="attacherJointBackArmBottomLeft" node="0&gt;0|9|0|1|2" />
+    <i3dMapping id="attacherJointBackArmBottomLeftRef" node="0&gt;0|9|0|1|2|0" />
+    <i3dMapping id="attacherJointBackArmMainPartLeftRef" node="0&gt;0|9|0|1|2|1" />
+    <i3dMapping id="referencePointBackBottom" node="0&gt;0|9|0|1|3" />
+    <i3dMapping id="attacherJointBackArmMainRef" node="0&gt;0|9|0|1|4" />
+    <i3dMapping id="attacherJointBackArmTop" node="0&gt;0|9|0|2" />
+    <i3dMapping id="attacherJointFrontRot" node="0&gt;0|9|0|3" />
+    <i3dMapping id="attacherJointFrontRot2" node="0&gt;0|9|0|3|0" />
+    <i3dMapping id="attacherJointFront" node="0&gt;0|9|0|3|0|0" />
+    <i3dMapping id="attacherJointFrontArmBottom" node="0&gt;0|9|0|4" />
+    <i3dMapping id="attacherJointFrontArmBottomTrans" node="0&gt;0|9|0|4|0" />
+    <i3dMapping id="referencePointFrontBottom" node="0&gt;0|9|0|4|0|0" />
+    <i3dMapping id="bottomLinkFrontLeftPart" node="0&gt;0|9|0|4|0|1|0" />
+    <i3dMapping id="bottomLinkFrontRightPart" node="0&gt;0|9|0|4|0|2|0" />
+    <i3dMapping id="lowerLinkFrontMeasurement" node="0&gt;0|9|0|4|0|3" />
+    <i3dMapping id="bottomArmFrontHydraulicRef" node="0&gt;0|9|0|4|0|4" />
+    <i3dMapping id="attacherJointFrontArmTop" node="0&gt;0|9|0|5" />
+    <i3dMapping id="trailerAttacherJointFront" node="0&gt;0|9|1|0" />
+    <i3dMapping id="trailerAttacherNode" node="0&gt;0|9|1|1" />
+    <i3dMapping id="trailerAttacherJointBack" node="0&gt;0|9|1|1|0" />
+    <i3dMapping id="trailerLowNode" node="0&gt;0|9|1|2" />
+    <i3dMapping id="trailerAttacherJointBackLow" node="0&gt;0|9|1|2|0" />
+    <i3dMapping id="trailerSteeringLeftRef" node="0&gt;0|9|1|2|1" />
+    <i3dMapping id="trailerSteeringRightRef" node="0&gt;0|9|1|2|2" />
+    <i3dMapping id="ptoBack" node="0&gt;0|9|2|0" />
+    <i3dMapping id="ptoFront" node="0&gt;0|9|2|1" />
+    <i3dMapping id="hydraulicIn01" node="0&gt;0|9|3|0" />
+    <i3dMapping id="hydraulicIn01_cover" node="0&gt;0|9|3|0|0" />
+    <i3dMapping id="hydraulicOut01" node="0&gt;0|9|3|1" />
+    <i3dMapping id="hydraulicOut01_cover" node="0&gt;0|9|3|1|0" />
+    <i3dMapping id="hydraulicIn02" node="0&gt;0|9|3|2" />
+    <i3dMapping id="hydraulicIn02_cover" node="0&gt;0|9|3|2|0" />
+    <i3dMapping id="hydraulicOut02" node="0&gt;0|9|3|3" />
+    <i3dMapping id="hydraulicOut02_cover" node="0&gt;0|9|3|3|0" />
+    <i3dMapping id="hydraulicIn03" node="0&gt;0|9|3|4" />
+    <i3dMapping id="hydraulicIn03_cover" node="0&gt;0|9|3|4|0" />
+    <i3dMapping id="hydraulicOut03" node="0&gt;0|9|3|5" />
+    <i3dMapping id="hydraulicOut03_cover" node="0&gt;0|9|3|5|0" />
+    <i3dMapping id="hydraulicIn04" node="0&gt;0|9|3|6" />
+    <i3dMapping id="hydraulicIn04_cover" node="0&gt;0|9|3|6|0" />
+    <i3dMapping id="hydraulicOut04" node="0&gt;0|9|3|7" />
+    <i3dMapping id="hydraulicOut04_cover" node="0&gt;0|9|3|7|0" />
+    <i3dMapping id="hydraulicIn05" node="0&gt;0|9|3|8" />
+    <i3dMapping id="hydraulicIn05_cover" node="0&gt;0|9|3|8|0" />
+    <i3dMapping id="hydraulicOut05" node="0&gt;0|9|3|9" />
+    <i3dMapping id="hydraulicOut05_cover" node="0&gt;0|9|3|9|0" />
+    <i3dMapping id="hydraulicIn06" node="0&gt;0|9|3|10" />
+    <i3dMapping id="hydraulicIn06_cover" node="0&gt;0|9|3|10|0" />
+    <i3dMapping id="hydraulicOut06" node="0&gt;0|9|3|11" />
+    <i3dMapping id="hydraulicOut06_cover" node="0&gt;0|9|3|11|0" />
+    <i3dMapping id="hydraulicIn07" node="0&gt;0|9|3|12" />
+    <i3dMapping id="hydraulicIn07_cover" node="0&gt;0|9|3|12|0" />
+    <i3dMapping id="hydraulicOut07" node="0&gt;0|9|3|13" />
+    <i3dMapping id="hydraulicOut07_cover" node="0&gt;0|9|3|13|0" />
+    <i3dMapping id="electricBack" node="0&gt;0|9|3|14" />
+    <i3dMapping id="electricFront" node="0&gt;0|9|3|15" />
+    <i3dMapping id="rightPipe" node="0&gt;0|9|3|16" />
+    <i3dMapping id="rightPipe_frontConnector" node="0&gt;0|9|3|16|0" />
+    <i3dMapping id="rightPipe_backConnector" node="0&gt;0|9|3|16|1" />
+    <i3dMapping id="bottomPipe01" node="0&gt;0|9|3|17" />
+    <i3dMapping id="bottomPipe01_frontConnector" node="0&gt;0|9|3|17|0" />
+    <i3dMapping id="bottomPipe01_backConnector" node="0&gt;0|9|3|17|1" />
+    <i3dMapping id="bottomPipe02" node="0&gt;0|9|3|18" />
+    <i3dMapping id="bottomPipe02_frontConnector" node="0&gt;0|9|3|18|0" />
+    <i3dMapping id="bottomPipe02_backConnector" node="0&gt;0|9|3|18|1" />
+    <i3dMapping id="bottomPipe03" node="0&gt;0|9|3|19" />
+    <i3dMapping id="bottomPipe03_frontConnector" node="0&gt;0|9|3|19|0" />
+    <i3dMapping id="bottomPipe03_backConnector" node="0&gt;0|9|3|19|1" />
+    <i3dMapping id="bottomPipe04" node="0&gt;0|9|3|20" />
+    <i3dMapping id="bottomPipe04_frontConnector" node="0&gt;0|9|3|20|0" />
+    <i3dMapping id="bottomPipe04_backConnector" node="0&gt;0|9|3|20|1" />
+    <i3dMapping id="airDoubleYellow" node="0&gt;0|9|3|21" />
+    <i3dMapping id="airDoubleOrange" node="0&gt;0|9|3|22" />
+    <i3dMapping id="wiperFront" node="0&gt;0|10|0|0|0" />
+    <i3dMapping id="cardanFront" node="0&gt;0|10|1|0" />
+    <i3dMapping id="cardanFrontPart" node="0&gt;0|10|1|1" />
+    <i3dMapping id="cardanRear" node="0&gt;0|10|2|0" />
+    <i3dMapping id="seat" node="0&gt;0|10|3" />
+    <i3dMapping id="player_skin" node="0&gt;0|10|3|0|0" />
+    <i3dMapping id="gasPedal" node="0&gt;0|10|4|0" />
+    <i3dMapping id="gasPedalPart" node="0&gt;0|10|4|0|0" />
+    <i3dMapping id="playerRightFootTargetGas" node="0&gt;0|10|4|0|1" />
+    <i3dMapping id="brakePedal" node="0&gt;0|10|5" />
+    <i3dMapping id="playerRightFootTargetBrake" node="0&gt;0|10|5|0" />
+    <i3dMapping id="player_leftFoot" node="0&gt;0|10|6" />
+    <i3dMapping id="player_rightFoot" node="0&gt;0|10|7" />
+    <i3dMapping id="gasPedalPartRef" node="0&gt;0|10|8" />
+    <i3dMapping id="passengerSeat01" node="0&gt;0|10|9" />
+    <i3dMapping id="passengerSeat01Skin" node="0&gt;0|10|9|0|0" />
+    <i3dMapping id="passengerSeat01PlayerLeftHand" node="0&gt;0|10|9|0|1" />
+    <i3dMapping id="passengerSeat01PlayerRightHand" node="0&gt;0|10|9|0|2" />
+    <i3dMapping id="passengerSeat01PlayerRightFoot" node="0&gt;0|10|9|0|3" />
+    <i3dMapping id="passengerSeat01PlayerLeftFoot" node="0&gt;0|10|9|0|4" />
+    <i3dMapping id="passengerSeatCamera1" node="0&gt;0|10|9|1|0" />
+    <i3dMapping id="attacherJointBackArmMainRefFrame" node="0&gt;0|12|0" />
+    <i3dMapping id="attacherJointBackArmMain" node="0&gt;0|12|0|0" />
+    <i3dMapping id="attacherJointBackArmMainPartLeft" node="0&gt;0|12|0|0|0" />
+    <i3dMapping id="attacherJointBackArmMainPartRight" node="0&gt;0|12|0|0|1" />
+    <i3dMapping id="bottomArmHydraulicLeftPunchRefFrame" node="0&gt;0|12|0|0|2" />
+    <i3dMapping id="bottomArmHydraulicLeftPunch" node="0&gt;0|12|0|0|2|0" />
+    <i3dMapping id="bottomArmHydraulicRightPunchRefFrame" node="0&gt;0|12|0|0|3" />
+    <i3dMapping id="bottomArmHydraulicRightPunch" node="0&gt;0|12|0|0|3|0" />
+    <i3dMapping id="mainArmHydraulicRef" node="0&gt;0|12|0|0|4" />
+    <i3dMapping id="attacherJointBackArmMainLocalRef" node="0&gt;0|12|0|0|6" />
+    <i3dMapping id="bottomArmHydraulicRightRef" node="0&gt;0|12|0|0|7" />
+    <i3dMapping id="bottomArmHydraulicLeftRef" node="0&gt;0|12|0|0|8" />
+    <i3dMapping id="stabiliserTopBackLeft" node="0&gt;0|12|1|0" />
+    <i3dMapping id="stabiliserTopBackRight" node="0&gt;0|12|1|1" />
+    <i3dMapping id="stabiliserBackLeft" node="0&gt;0|12|1|2" />
+    <i3dMapping id="stabiliserBackRight" node="0&gt;0|12|1|3" />
+    <i3dMapping id="stabilizerFrontRight" node="0&gt;0|12|1|4" />
+    <i3dMapping id="stabilizerFrontLeft" node="0&gt;0|12|1|5" />
+    <i3dMapping id="axisFrontRightHydraulic" node="0&gt;0|12|2" />
+    <i3dMapping id="axisFrontRightHydraulicPunch" node="0&gt;0|12|2|0" />
+    <i3dMapping id="axisFrontLeftHydraulic" node="0&gt;0|12|3" />
+    <i3dMapping id="axisFrontLeftHydraulicPunch" node="0&gt;0|12|3|0" />
+    <i3dMapping id="bottomArmFrontHydraulic" node="0&gt;0|12|4" />
+    <i3dMapping id="bottomArmFrontHydraulicPunch" node="0&gt;0|12|4|0" />
+    <i3dMapping id="bottomArmHydraulicLeft" node="0&gt;0|12|5|0" />
+    <i3dMapping id="bottomArmHydraulicLeftLineStart" node="0&gt;0|12|5|0|0|0" />
+    <i3dMapping id="bottomArmHydraulicLeftLineEnd" node="0&gt;0|12|5|0|0|0|0" />
+    <i3dMapping id="bottomArmHydraulicLeftPunchRef" node="0&gt;0|12|5|0|1" />
+    <i3dMapping id="bottomArmHydraulicRight" node="0&gt;0|12|6|0" />
+    <i3dMapping id="bottomArmHydraulicRightLineStart" node="0&gt;0|12|6|0|0|0" />
+    <i3dMapping id="bottomArmHydraulicRightLineEnd" node="0&gt;0|12|6|0|0|0|0" />
+    <i3dMapping id="bottomArmHydraulicRightPunchRef" node="0&gt;0|12|6|0|1" />
+    <i3dMapping id="lowerLinkFrontMeasurementRef" node="0&gt;0|12|7" />
+    <i3dMapping id="mainArmHyd" node="0&gt;0|12|9" />
+    <i3dMapping id="mainArmHydPunch" node="0&gt;0|12|9|0" />
+    <i3dMapping id="numbersSpeed" node="0&gt;0|13|0" />
+    <i3dMapping id="numbersRPM" node="0&gt;0|13|1" />
+    <i3dMapping id="numbersGear" node="0&gt;0|13|2" />
+    <i3dMapping id="indicator" node="0&gt;0|13|3|0" />
+    <i3dMapping id="decalMirrorLeftBig" node="0&gt;0|14|0|0" />
+    <i3dMapping id="decalMirrorRightBig" node="0&gt;0|14|1|0" />
+    <i3dMapping id="decalMirrorInterior" node="0&gt;0|14|2" />
+    <i3dMapping id="wiperBack" node="0&gt;0|16|0|0" />
+    <i3dMapping id="exactFillRootNodeFuel" node="0&gt;0|17" />
+    <i3dMapping id="cropSensorTop" node="0&gt;0|18|0" />
+    <i3dMapping id="cropSensorLeft" node="0&gt;0|18|1" />
+    <i3dMapping id="cropSensorRight" node="0&gt;0|18|2" />
+    <i3dMapping id="axisFrontLeft" node="1&gt;0|0" />
+    <i3dMapping id="steeringBarLeft" node="1&gt;0|0|0" />
+    <i3dMapping id="brakeFrontLeft" node="1&gt;0|0|1" />
+    <i3dMapping id="wheelFrontLeft" node="1&gt;0|0|2" />
+    <i3dMapping id="axisFrontRight" node="1&gt;0|1" />
+    <i3dMapping id="steeringBarRight" node="1&gt;0|1|0" />
+    <i3dMapping id="brakeFrontRight" node="1&gt;0|1|1" />
+    <i3dMapping id="wheelFrontRight" node="1&gt;0|1|2" />
+    <i3dMapping id="steeringBar" node="1&gt;0|2" />
+    <i3dMapping id="steeringBarLeftRef" node="1&gt;0|2|0" />
+    <i3dMapping id="steeringBarRightRef" node="1&gt;0|2|1" />
+    <i3dMapping id="axisFrontRightHydraulicRef" node="1&gt;0|4" />
+    <i3dMapping id="axisFrontLeftHydraulicRef" node="1&gt;0|5" />
+    <i3dMapping id="stabilizerFrontLeftRef" node="1&gt;0|6" />
+    <i3dMapping id="stabilizerFrontRightRef" node="1&gt;0|7" />
+    <i3dMapping id="stabilizerBackLeftRef" node="1&gt;0|8" />
+    <i3dMapping id="stabilizerBackRightRef" node="1&gt;0|9" />
+    <i3dMapping id="stabilizerTopBackLeftRef" node="1&gt;0|10" />
+    <i3dMapping id="stabilizerTopBackRightRef" node="1&gt;0|11" />
+  </i3dMappings>
+</vehicle>

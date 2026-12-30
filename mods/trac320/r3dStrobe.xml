@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<beaconLight>
+    <filename>$data/shared/assets/beaconLights/lizard/beaconLight18.i3d</filename>
+    <rootNode node="0>"/>
+    <variations>
+        <variation name="BLINK" rootNode="0>0">
+            <staticLight node="0>0|0" multiBlink="true" multiBlinkParameters="2 5 50 0" intensity="18">
+                <intensityScale minDistance="3" minIntensity="18" maxDistance="25" maxIntensity="25"/>
+            </staticLight>
+            <!-- The vehicle supplies its own, weaker spot at each mount. -->
+            <realLight node="0>0|1" useRealLight="false"/>
+            <device mode="DOUBLE_BLINK_TRIPLE_WAIT" rpm="100" numLEDScale="1" brightnessScale="1"/>
+        </variation>
+    </variations>
+</beaconLight>

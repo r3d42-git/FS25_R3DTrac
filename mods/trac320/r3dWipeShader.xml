@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomShader version="5">
+  <Parameters>
+    <Parameter name="scratches_dirt_snow_wetness" target="scratches_dirt_snow_wetness" type="float4" group="base" defaultValue="0 0 0 0" minValue="0 0 0 0" maxValue="1 1 1 1"/>
+    <Parameter name="wipeGeometry" target="wipeGeometry" type="float4" group="base" defaultValue="2.825 0.135 0.668 1.361357" minValue="0 0 0 0" maxValue="4 1 1 2"/>
+    <Parameter name="wipePass" target="wipePass" type="float4" group="base" defaultValue="0 0 0 10" minValue="0 -2 0 0" maxValue="1 2 2 10"/>
+    <Parameter name="wipeWeather" target="wipeWeather" type="float4" group="base" defaultValue="10 0 0 0" minValue="0 0 0 0" maxValue="10 1 1 1"/>
+  </Parameters>
+  <UvUsages>
+    <UvUsage textureName="baseMap" uvType="uv0" uvScale="1.0"/>
+    <UvUsage textureName="normalMap" uvType="uv0" uvScale="1.0"/>
+    <UvUsage textureName="glossMap" uvType="uv0" uvScale="1.0"/>
+  </UvUsages>
+  <Textures/>
+  <VertexAttributes/>
+  <Variations/>
+  <LodLevel startDistance="0">
+    <CodeInjections>
+      <CodeInjection position="OBJECT_PARAMETERS"><![CDATA[
+    float4 scratches_dirt_snow_wetness;
+    float4 wipeGeometry;
+    float4 wipePass;
+    float4 wipeWeather;
+      ]]></CodeInjection>
+      <CodeInjection position="VS_OUTPUT"><![CDATA[
+    float2 r3dPaneXY : TEXCOORDn;
+      ]]></CodeInjection>
+      <CodeInjection position="POST_SET_TEXCOORDS_VS"><![CDATA[
+    Out.r3dPaneXY = In.position.xy;
+      ]]></CodeInjection>
+      <CodeInjection position="FS_GLOBALS"><![CDATA[
+    float3 r3dBead;
+    float r3dDirt;
+    float r3dSnow;
+      ]]></CodeInjection>
+      <CodeInjection position="START_FS"><![CDATA[
+    // Time since the rubber passed this point, in either direction.
+    float2 paneXY = In.vs.r3dPaneXY;
+    float4 blade = object.wipeGeometry;
+    float4 stroke = object.wipePass;
+    float2 weatherState = object.wipeWeather.xy;
+    float2 radial = float2(paneXY.x, blade.x - paneXY.y);
+    float radiusM = length(radial);
+    float bearing = atan2(radial.x, radial.y + 0.000001);
+    float sector = smoothstep(0.0, 0.003, min(radiusM - blade.y, blade.z - radiusM));
+    sector *= 1.0 - smoothstep(blade.w, blade.w + 0.006, abs(bearing));
+    float samplePos = saturate(0.5 + 0.5 * bearing / blade.w);
+    float forwardPos = stroke.y < 0.0 ? 1.0 - samplePos : samplePos;
+    float travelled = stroke.y < 0.0 ? 1.0 - stroke.x : stroke.x;
+    float sincePass = forwardPos <= travelled
+        ? (travelled - forwardPos) * abs(stroke.y)
+        : travelled * abs(stroke.y) + stroke.w + forwardPos * stroke.z;
+    sincePass += weatherState.x;
+    float rainRate = saturate(weatherState.y);
+    float amount = saturate(object.scratches_dirt_snow_wetness.w);
+    float age = sincePass * (0.25 + 0.85 * rainRate);
+    float coverage = lerp(1.0, smoothstep(0.035, 1.30, age), sector);
+    if (abs(stroke.y) < 0.001) { coverage = 1.0; }
+    // A repeatable random onset per bead. The edges never follow the blade.
+    float2 lattice = paneXY * float2(128.0, 111.0);
+    float2 cell = floor(lattice);
+    float3 seeds = frac(float3(cell.x, cell.y, cell.x) * float3(0.1031, 0.1137, 0.1379));
+    seeds += dot(seeds, seeds.yzx + 31.32);
+    float3 pattern = frac((seeds.xxy + seeds.yzz) * seeds.zyx);
+    float2 p = (frac(lattice) - 0.5 - (pattern.xy - 0.5) * 0.46) / (0.090 + 0.168 * pattern.z);
+    float r2 = dot(p,p);
+    float bead = 1.0 - smoothstep(0.57, 1.0, r2);
+    float supply = amount * coverage;
+    bead *= smoothstep(pattern.x * 0.90, pattern.x * 0.90 + 0.10, supply);
+    bead *= saturate(5.0 * supply);
+    globals.r3dBead = float3(p * (0.68 * bead), bead);
+    float retention = 0.0;
+#if defined(GLOSS_MAP)
+    retention = tex2DSample(glossMap, GLOSS_MAP_SAMPLER, GLOSS_MAP_TEXCOORDS).b;
+#endif
+    globals.r3dDirt = retention * object.scratches_dirt_snow_wetness.y;
+    globals.r3dSnow = retention * object.scratches_dirt_snow_wetness.z;
+      ]]></CodeInjection>
+      <CodeInjection position="GET_UNNORMALIZED_TANGENT_SPACE_NORMAL_FS"><![CDATA[
+#if defined(NORMAL_MAP)
+    return float3(globals.r3dBead.xy, 1.0);
+#endif
+      ]]></CodeInjection>
+      <CodeInjection position="GET_TANGENT_SPACE_NORMAL_FS"><![CDATA[
+#if defined(NORMAL_MAP)
+    return normalize(float3(globals.r3dBead.xy, 1.0));
+#endif
+      ]]></CodeInjection>
+      <CodeInjection position="POST_DIFFUSE_COLOR_FS"><![CDATA[
+    diffuseColor = lerp(diffuseColor, float3(0.19, 0.135, 0.08), globals.r3dDirt);
+    diffuseColor = lerp(diffuseColor, float3(0.87, 0.89, 0.92), globals.r3dSnow);
+      ]]></CodeInjection>
+      <CodeInjection position="POST_GLOSS_COLOR_FS"><![CDATA[
+    roughness = 0.085 - 0.055 * globals.r3dBead.z + globals.r3dDirt * 0.45;
+    metalness = 0.0;
+    bakedAO = 1.0;
+      ]]></CodeInjection>
+      <CodeInjection position="ALPHA_FS"><![CDATA[
+#if defined(ALPHA_BLENDED)
+    alpha = saturate(alpha + 0.16 * globals.r3dBead.z + 0.42 * globals.r3dDirt + 0.54 * globals.r3dSnow);
+    reflectingLightingScale = alpha;
+#endif
+      ]]></CodeInjection>
+    </CodeInjections>
+  </LodLevel>
+</CustomShader>

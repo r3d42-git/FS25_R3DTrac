@@ -1,0 +1,17 @@
+[package]
+default-run = "trac-interior"
+name = "trac-interior"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "trac-interior"
+path = "interior.rs"
+
+[[bin]]
+name = "giants-mesh"
+path = "giants_mesh.rs"
+
+[dependencies]
+anyhow = "1"

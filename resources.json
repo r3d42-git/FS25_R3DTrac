@@ -1,0 +1,20 @@
+{
+  "feldwerk_2e02d4887e6f8760.i3d.shapes": "070b14e89c8d027559f4fa9a9e42a20635acc2e37bafb31d799d6d3505f23f59",
+  "sounds/FD_MB_Getriebe.gls": "14ea9865b8ca18662cb0188f5252b78c7003883c01c9de3e734f535e1a534bda",
+  "sounds/FD_MB_Getriebe2.gls": "84a1da69928d2bbcaca1e3209d081b679c7ef04c970ef4c5cd0f80d09153d5d8",
+  "sounds/FD_MB_Retarder.gls": "98f43cd7fc027e070c77f642338da58684463691805306ae1667694988ca0c59",
+  "sounds/FD_MbTrac1600_Load_exh.gls": "69606ae35b7ded9987e01d52dc73f2b7e823dc2cd51d4da12329bacb6021139e",
+  "sounds/FD_MbTrac1600_ret_exh.gls": "500560c48990f8ea60c8e4b7010dacf3b1cb8b71cae12b0e782f689a61445c05",
+  "sounds/FD_MbTrac_Compressor2.gls": "01ca29f9fe784b2cbff5d46c12ce54a581c5c6a37c69d9719b20be03726101e1",
+  "sounds/FD_MbTrac_eng.gls": "0b3ffadd03bb218049bc9dfac4c3256a54985136bb00e4afd767d248bc913790",
+  "sounds/FD_MbTrac_exh.gls": "592ad9cc7950745c429e448851af92f95c2b6b450bad83b4ff831e1d530dc1fe",
+  "sounds/FD_MbTrac_int.gls": "479e51504292af1c587180ef1c46eeb42a016378184c9690013e75db78da5d7c",
+  "sounds/FD_Turbo.gls": "efdcb433ebda8fb0e606df8d0291497a6666991da0e2974797e3b4af6dcf1bc2",
+  "sounds/OM_366.xml": "609bc1ae927966abdd63d88aa4d2f504ad0d31bf45939ac90a3fdb0f0b907e9b",
+  "textures/r3dTracBodyEngine_normal.dds": "4c12bd38e1ee84b08fd399e0b6b3b0de169c1530299dcf11e82b6a01298992f3",
+  "textures/r3dTracBodyEngine_vmask.dds": "ea561aa246eac98d65453c554d9e45d83024d2a42a27c12e7c35704bef71e08f",
+  "textures/r3dTracBodyInterior_normal.dds": "9b2e2e8f25ae1a878521d4ccf7657c7ec87660fffd21c9f925013260c226ddb5",
+  "textures/r3dTracBodyInterior_vmask.dds": "90e534f0b8162f7a9234bf52edee2752b6a94c83c04bbf87c8f7697628521eab",
+  "textures/r3dTracBody_normal.dds": "020f78cfa9d5039ba95b9a55c4a07138474494da6f635d7e18f9a46238ddfa9a",
+  "textures/r3dTracBody_vmask.dds": "7fb210c4d4bd4a777091a8523b3031b249ee7d4d2f1a7912d634c719fb8a72c1"
+}
