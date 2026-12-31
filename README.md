@@ -2,7 +2,7 @@
 
 **Farming Simulator 25 · Windows und macOS · Version 1.0.0.0**
 
-[Mod-ZIP herunterladen](https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.0.0/FS25_R3DTrac.zip) · [Bebilderte Anleitung (PDF)](docs/R3D-trac.pdf) · [Release V1](https://github.com/r3d42-git/FS25_R3DTrac/releases/tag/v1.0.0)
+[Mod-ZIP herunterladen](https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.0.0/FS25_R3DTrac.zip) · [Bebilderte Anleitung (PDF)](docs/R3D-trac.pdf) · [Release V1](https://github.com/r3d42-git/FS25_R3DTrac/releases/tag/v1.0.0) · [Alle R3D-Mods für LS25](https://github.com/r3d42-git/R3D-FS25-Mods)
 
 ![R3D-trac in Silberdistel mit Frontdreipunkt](docs/images/Silberdistel.jpg)
 
