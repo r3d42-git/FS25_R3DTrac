@@ -86,14 +86,14 @@ Bei Regen wischen die Scheibenwischer die Tropfen aus dem Sichtfeld. Auf der Kar
 
 ## Mitwirkende und Lizenz
 
-**R3D** hat Aufbau, Kabine, Ausstattung, Antriebssteuerung, HUD und Fahrzeugabstimmung entwickelt. Die Bilder zeigen Studioansichten und HUD-Beispiele.
+**R3D42** hat Aufbau, Kabine, Ausstattung, Antriebssteuerung, HUD und Fahrzeugabstimmung entwickelt. Die Bilder zeigen Studioansichten und HUD-Beispiele.
 
 - **GIANTS Software** liefert die technische Basis des Fastrac 4220 aus LS22 sowie gemeinsam genutzte Inhalte des LS25-Grundspiels.
 - **[FD] Vassili_K98 / Farming Dud’s** hat das Sound-Prefab OM366 erstellt. Die Aufnahmen stammen von einem MB-trac 1600 mit OM366-Turbodiesel.
 
-Kostenlose, inoffizielle Mod von R3D für Farming Simulator 25. GIANTS Software ist weder Herausgeber noch für diese Mod verantwortlich. [Nutzungsbedingungen von GIANTS Software](https://www.farming-simulator.com/termsAndConditions.php?country=de&lang=de)
+Kostenlose, inoffizielle Mod von R3D42 für Farming Simulator 25. GIANTS Software ist weder Herausgeber noch für diese Mod verantwortlich. [Nutzungsbedingungen von GIANTS Software](https://www.farming-simulator.com/termsAndConditions.php?country=de&lang=de)
 
-Der eigene Quellcode von R3D steht unter der [GNU General Public License, Version 3](LICENSE) (`GPL-3.0-only`). Dazu gehören die Lua-Skripte, der eigene Wischer-Shader, Modellgeneratoren, Build-Skripte und Tests. Der Code wird ohne Gewähr bereitgestellt. Ausgenommen sind GIANTS-Inhalte, das OM366-Soundset und sonstige Beiträge Dritter. Für diese gelten die Bedingungen der jeweiligen Rechteinhaber.
+Der eigene Quellcode von R3D42 steht unter der [GNU General Public License, Version 3](LICENSE) (`GPL-3.0-only`). Dazu gehören die Lua-Skripte, der eigene Wischer-Shader, Modellgeneratoren, Build-Skripte und Tests. Der Code wird ohne Gewähr bereitgestellt. Ausgenommen sind GIANTS-Inhalte, das OM366-Soundset und sonstige Beiträge Dritter. Für diese gelten die Bedingungen der jeweiligen Rechteinhaber.
 
 ## Für Entwickler
 

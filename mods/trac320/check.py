@@ -753,7 +753,7 @@ def main():
                         require(green == awd, f"Falsche Allradfarbe in HUD-Feld {cell}")
             for part in (wipe.SHADER,wipe.SCRIPT,drive.SCRIPT):
                 require(candidate.read(part)==Path(__file__).with_name(part).read_bytes(), "Abweichende Datei "+part)
-            require(desc.findtext("version") == sound.VERSION and desc.findtext("author") == "R3D" and
+            require(desc.findtext("version") == sound.VERSION and desc.findtext("author") == "R3D42" and
                     all(s.encode() in candidate.read(sound.XML) for s in sound.AUTHOR.split(" / ")),
                     "Version oder Sound-Credits fehlen")
             require(desc.findtext("iconFilename")==identity.BADGE and after.findtext("storeData/image")==identity.SHOP,

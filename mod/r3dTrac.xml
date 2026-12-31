@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <vehicle xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" type="r3dRainTractor" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/vehicle.xsd">
-  <annotation>R3D-trac | R3D, GIANTS Software (LS22). OM366: Farming Dud's / Vassili_K98.</annotation>
+  <annotation>R3D-trac | R3D42, GIANTS Software (LS22). OM366: Farming Dud's / Vassili_K98.</annotation>
   <storeData>
     <name>R3D-trac</name>
     <specs>

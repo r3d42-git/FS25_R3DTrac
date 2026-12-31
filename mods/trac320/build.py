@@ -85,7 +85,7 @@ def verify_source(ls22):
 
 def descriptor(folder):
     desc=ET.Element('modDesc',descVersion='105')
-    ET.SubElement(desc,'author').text='R3D'
+    ET.SubElement(desc,'author').text='R3D42'
     ET.SubElement(desc,'version').text=sound.VERSION
     def languages(elem,de,en):
         ET.SubElement(elem,'en').text=en
@@ -143,7 +143,7 @@ def bind(root,scene):
 def vehicle(folder,ls22,prefab):
     schema='{http://www.w3.org/2001/XMLSchema-instance}noNamespaceSchemaLocation'
     root=ET.Element('vehicle',{'type':'tractor',schema:'https://validation.gdn.giants-software.com/xml/fs25/vehicle.xsd'})
-    ET.SubElement(root,'annotation').text=f'R3D-trac | R3D, GIANTS Software (LS22). OM366: {sound.AUTHOR}.'
+    ET.SubElement(root,'annotation').text=f'R3D-trac | R3D42, GIANTS Software (LS22). OM366: {sound.AUTHOR}.'
     shop=ET.SubElement(root,'storeData')
     ET.SubElement(shop,'name').text=paint.NAME
     specs=ET.SubElement(shop,'specs')
