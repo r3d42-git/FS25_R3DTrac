@@ -326,7 +326,7 @@ def verify(source, package, scene):
         for f in (SCENE,model.find('Shapes').get('externalShapesFile')):
             archive.extract(f,scene.parent)
         vehicle=ET.fromstring(archive.read(VEHICLE))
-        assert vehicle.findtext('storeData/brand')=='LIZARD'
+        assert vehicle.findtext('storeData/brand')=='TRIORD'
         desc=ET.fromstring(archive.read('modDesc.xml'))
         previews=(desc.findtext('iconFilename'),vehicle.findtext('storeData/image'))
         assert len(set(previews))==2

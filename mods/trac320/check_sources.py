@@ -25,7 +25,7 @@ def audit(folder, prefab, reference=None):
     assert inputs['LS22'] == expected and inputs['OM366'] == sound.PREFAB_SHA
     files = {'modDesc.xml': 'build.py', identity.VEHICLE: 'giants_vehicle.py + LS22 XML + R3D',
              identity.SCENE: 'giants_scene.py + LS22 I3D + R3D',
-             identity.SHOP: 'Blender', identity.BADGE: 'Blender',
+             identity.BRAND_ICON: 'R3D42', identity.SHOP: 'Blender', identity.BADGE: 'Blender',
              'r3dDriveHud.dds': 'drive.py', 'textures/r3dHalogen.dds': 'halogen.py',
              'textures/r3dWeather_vmask.dds': 'weather_atlas.py', sound.XML: 'sound.py + OM366'}
     _, clips = sound.prefab_files(prefab)

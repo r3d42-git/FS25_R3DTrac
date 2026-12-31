@@ -86,16 +86,18 @@ def verify_source(ls22):
 def descriptor(folder):
     desc=ET.Element('modDesc',descVersion='105')
     ET.SubElement(desc,'author').text='R3D42'
-    ET.SubElement(desc,'version').text=sound.VERSION
+    ET.SubElement(desc,'version').text=identity.VERSION
     def languages(elem,de,en):
         ET.SubElement(elem,'en').text=en
         ET.SubElement(elem,'de').text=de
     languages(ET.SubElement(desc,'title'),paint.NAME,paint.NAME)
     languages(ET.SubElement(desc,'description'),
-              f'Lizard {paint.NAME} mit vier Motorvarianten und sechs Lackierungen. 178, 210, 235 oder 320 PS. 65 km/h.',
-              f'Lizard {paint.NAME} with four engine options and six paint schemes. 178, 210, 235 or 320 hp. 65 km/h.')
+              f'TRIORD {paint.NAME} mit vier Motorvarianten und sechs Lackierungen. 178, 210, 235 oder 320 PS. 65 km/h.',
+              f'TRIORD {paint.NAME} with four engine options and six paint schemes. 178, 210, 235 or 320 hp. 65 km/h.')
     ET.SubElement(desc,'iconFilename').text=identity.BADGE
     ET.SubElement(desc,'multiplayer',supported='true')
+    (folder/identity.BRAND_ICON).write_bytes((HERE.parents[1]/'mod'/identity.BRAND_ICON).read_bytes())
+    ET.SubElement(ET.SubElement(desc,'brands'),'brand',name='TRIORD',title='TRIORD',image=identity.BRAND_ICON)
     ET.SubElement(ET.SubElement(desc,'storeItems'),'storeItem',xmlFilename=XML)
     texts=ET.SubElement(desc,'l10n')
     for key,de,en in [*giants_lights.TEXTS,('fwPaint','Lackierung','Paint scheme'),
@@ -150,7 +152,7 @@ def vehicle(folder,ls22,prefab):
     ET.SubElement(specs,'power').text='235'
     ET.SubElement(specs,'maxSpeed').text='65'
     ET.SubElement(ET.SubElement(shop,'functions'),'function').text='$l10n_function_tractor'
-    for k,v in dict(image=identity.SHOP,price='118500',lifetime='600',rotation='0',brand='LIZARD',
+    for k,v in dict(image=identity.SHOP,price='118500',lifetime='600',rotation='0',brand='TRIORD',
                     category='tractorsM',shopTranslationOffset='0 -0.098 0',shopRotationOffset='-0.065 0 0').items():
         ET.SubElement(shop,k).text=v
     giants_vehicle.create(ls22,root)
@@ -219,7 +221,7 @@ def main():
     sound.prefab_files(prefab)
     args.out.mkdir(parents=True,exist_ok=False)
     os.chdir(args.out)
-    write('Quellen.json',dict(LS22=inputs,OM366=sound.PREFAB_SHA,version=sound.VERSION))
+    write('Quellen.json',dict(LS22=inputs,OM366=sound.PREFAB_SHA,version=identity.VERSION))
     folder=Path(MOD)
     folder.mkdir()
     assemble(folder,ls22)

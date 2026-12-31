@@ -1,17 +1,20 @@
 <?xml version='1.0' encoding='utf-8'?>
 <modDesc descVersion="105">
   <author>R3D42</author>
-  <version>1.0.0.0</version>
+  <version>1.1.0.0</version>
   <title>
     <en>R3D-trac</en>
     <de>R3D-trac</de>
   </title>
   <description>
-    <en>Lizard R3D-trac with four engine options and six paint schemes. 178, 210, 235 or 320 hp. 65 km/h.</en>
-    <de>Lizard R3D-trac mit vier Motorvarianten und sechs Lackierungen. 178, 210, 235 oder 320 PS. 65 km/h.</de>
+    <en>TRIORD R3D-trac with four engine options and six paint schemes. 178, 210, 235 or 320 hp. 65 km/h.</en>
+    <de>TRIORD R3D-trac mit vier Motorvarianten und sechs Lackierungen. 178, 210, 235 oder 320 PS. 65 km/h.</de>
   </description>
   <iconFilename>mod_R3DTrac.dds</iconFilename>
   <multiplayer supported="true" />
+  <brands>
+    <brand name="TRIORD" title="TRIORD" image="brand_triord.dds" />
+  </brands>
   <storeItems>
     <storeItem xmlFilename="r3dTrac.xml" />
   </storeItems>

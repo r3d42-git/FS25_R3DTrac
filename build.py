@@ -44,12 +44,26 @@ def build(resources):
 
     xml = {k: ET.fromstring(v) for k, v in files.items() if k.endswith((".xml", ".i3d"))}
     desc = xml["modDesc.xml"]
+    brand, = desc.findall("brands/brand")
+    if (desc.findtext("author") != "R3D42" or brand.get("name") != "TRIORD"
+            or brand.get("title") != "TRIORD" or brand.get("image") != "brand_triord.dds"
+            or not files[brand.get("image")].startswith(b"DDS ")):
+        raise ValueError("Invalid TRIORD registration")
     required = {desc.findtext("iconFilename")}
     required.update(n.attrib["filename"] for n in desc.findall("specializations/specialization"))
     for item in desc.findall("storeItems/storeItem"):
         vehicle = xml[item.attrib["xmlFilename"]]
+        if vehicle.findtext("storeData/brand") != "TRIORD":
+            raise ValueError(item.attrib["xmlFilename"])
         scene = xml[vehicle.findtext("base/filename")]
         required.add(scene.find("Shapes").attrib["externalShapesFile"])
+        model = scene
+        if not files["triordEmaille_diffuse.dds"].startswith(b"DDS "):
+            raise ValueError("Missing TRIORD enamel texture")
+        for side in ("L", "R"):
+            badge, = model.findall(f"Scene//Shape[@name='TRIORD_{side}']")
+            if badge.get("collision") != "false":
+                raise ValueError("TRIORD badges must not have collision")
         required.update(n.attrib["filename"].removesuffix(".png") + (".dds" if n.attrib["filename"].endswith(".png") else "") for n in scene.findall("Files/File")
                         if not n.attrib["filename"].startswith("$"))
         sounds = xml[vehicle.find("base/sounds").attrib["filename"]]
@@ -74,5 +88,5 @@ def build(resources):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("resources", type=Path, help="FS25_R3DTrac.zip from the V1 release")
+    parser.add_argument("resources", type=Path, help="FS25_R3DTrac.zip from the matching v1.1.0 release")
     build(parser.parse_args().resources)

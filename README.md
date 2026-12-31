@@ -1,10 +1,12 @@
-# Lizard R3D-trac
+# TRIORD R3D-trac
 
-**Farming Simulator 25 · Windows und macOS · Version 1.0.0.0**
+**Farming Simulator 25 · Windows und macOS · Version 1.1.0.0**
 
-[Mod-ZIP herunterladen](https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.0.0/FS25_R3DTrac.zip) · [Bebilderte Anleitung (PDF)](docs/R3D-trac.pdf) · [Release V1](https://github.com/r3d42-git/FS25_R3DTrac/releases/tag/v1.0.0) · [Alle R3D-Mods für LS25](https://github.com/r3d42-git/R3D-FS25-Mods)
+[Mod-ZIP herunterladen](https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.1.0/FS25_R3DTrac.zip) · [Bebilderte Anleitung (PDF)](docs/R3D-trac.pdf) · [Release v1.1.0](https://github.com/r3d42-git/FS25_R3DTrac/releases/tag/v1.1.0) · [Alle R3D-Mods für LS25](https://github.com/r3d42-git/R3D-FS25-Mods)
 
-![R3D-trac in Silberdistel mit Frontdreipunkt](docs/images/Silberdistel.jpg)
+![R3D-trac mit TRIORD-Schild unter dem Seitenfenster](docs/images/TRIORD.png)
+
+Im Shop findest du das Fahrzeug unter **Marken → T → TRIORD**. An beiden Türen sitzt unter dem Seitenfenster ein rotes Emaille-Schild. Der R3D-trac-Schriftzug auf der Haube und die silberne Triquetta am Kühlergrill bleiben erhalten.
 
 Der R3D-trac verbindet eine kantige Mittelkabine und analoge Instrumente mit einem Antrieb, der auf Last, Schlupf und Steigung reagiert. Beim Grubbern schaltet er bei Bedarf den Allrad zu. Zieht ein schwerer Anhänger das Tempo am Berg unter 15 km/h, kann die Automatik zusätzlich beide Achsen sperren.
 
@@ -15,7 +17,7 @@ Der R3D-trac verbindet eine kantige Mittelkabine und analoge Instrumente mit ein
 1. Lade unter [Releases](https://github.com/r3d42-git/FS25_R3DTrac/releases/latest) die Datei **FS25_R3DTrac.zip** herunter. Die von GitHub erzeugten Archive „Source code“ enthalten nur die Projektdateien.
 2. Beende das Spiel. Kopiere die ZIP **ungeöffnet** in den aktiven LS25-Ordner `mods`. Ersetze eine frühere gleichnamige Datei.
 3. Starte LS25 und aktiviere **R3D-trac** bei der Modauswahl für deinen Spielstand.
-4. Öffne im Shop **Fahrzeuge → Mittelgroße Traktoren** und suche nach **Lizard R3D-trac**.
+4. Öffne im Shop **Fahrzeuge → Mittelgroße Traktoren** und suche nach **TRIORD R3D-trac**.
 
 Antrieb, HUD und Sound sind enthalten. Du brauchst weder eine zusätzliche Fahrzeugmod noch ein DLC. Der Fahrzeugstand wurde im Einzelspieler erprobt. Eine Mehrspielerpartie wurde nicht geprüft.
 
@@ -97,7 +99,7 @@ Der eigene Quellcode von R3D42 steht unter der [GNU General Public License, Vers
 
 ## Für Entwickler
 
-Für den ZIP-Bau brauchst du Python ab 3.10 und die spielbare V1 aus den Releases als Quelle für die integrierten Modell-, Textur- und Sounddateien. Bewahre die Eingabe außerhalb von `build/` auf.
+Für den ZIP-Bau brauchst du Python ab 3.10 und die spielbare ZIP aus dem Release **v1.1.0** als Quelle für die integrierten Modell-, Textur- und Sounddateien. Bewahre die Eingabe außerhalb von `build/` auf.
 
 ```sh
 python3 build.py /pfad/zur/FS25_R3DTrac.zip
@@ -107,4 +109,4 @@ luajit mods/trac320/check_wipe.lua mods/trac320/R3DWipe.lua
 
 Der Packer prüft die Ressourcen anhand von [SHA-256-Prüfsummen](resources.json). Er ergänzt die [Fahrzeugdateien](mod) sowie die Skripte und den Shader aus [mods/trac320](mods/trac320) und schreibt `build/FS25_R3DTrac.zip`. Die Lua-Tests lassen sich mit LuaJIT separat ausführen.
 
-Der vollständige Modellbau über [mods/trac320/build.py](mods/trac320/build.py) ist ein eigener Arbeitsablauf in Feldwerk. Er benötigt den Feldwerk-Checkout mit Shapes-Codec, Blender, Python mit Pillow, Rust, LuaJIT, die originalen LS22-Fahrzeugdaten, LS25-Daten mit Prüfschemata und das OM366-Prefab. Diese externen Werkzeuge und Ausgangsdaten sind im Repository nicht enthalten.
+Der Modellbau über [mods/trac320/build.py](mods/trac320/build.py) erzeugt das Grundmodell in Feldwerk. Die Türschilder und die endgültige Position der Shopvorschau sind im Release-Paket ergänzt. Er benötigt den Feldwerk-Checkout mit Shapes-Codec, Blender, Python mit Pillow, Rust, LuaJIT, die originalen LS22-Fahrzeugdaten, LS25-Daten mit Prüfschemata und das OM366-Prefab. Diese externen Werkzeuge und Ausgangsdaten sind im Repository nicht enthalten.

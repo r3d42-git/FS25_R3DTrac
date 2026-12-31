@@ -54,6 +54,7 @@
     <File fileId="100" filename="textures/r3dHalogen.png" />
     <File fileId="101" filename="textures/r3dWeather_vmask.png" />
     <File fileId="102" filename="r3dWipeShader.xml" />
+    <File fileId="103" filename="triordEmaille_diffuse.png" />
   </Files>
   <Materials>
     <Material name="collision" materialId="1" diffuseColor=".1 .1 .1 1" />
@@ -737,6 +738,10 @@
       <Normalmap fileId="8" />
       <Glossmap fileId="101" />
     </Material>
+    <Material name="triordEmaille" materialId="208" diffuseColor="1 1 1 1" specularColor="0.68 1 0">
+      <Texture fileId="103" />
+    </Material>
+    <Material name="triordNickel" materialId="209" diffuseColor="0.36 0.34 0.29 1" specularColor="0.75 1 0.72" />
   </Materials>
   <Shapes externalShapesFile="feldwerk_2e02d4887e6f8760.i3d.shapes" />
   <Scene>
@@ -1351,6 +1356,7 @@
                 <Shape name="TuerL_pine_paint4" shapeId="293" nodeId="1030" materialIds="166" clipDistance="300" collision="false" castsShadows="true" receiveShadows="true" visibility="false" />
                 <Shape name="TuerL_pine_paint5" shapeId="293" nodeId="1031" materialIds="167" clipDistance="300" collision="false" castsShadows="true" receiveShadows="true" visibility="false" />
                 <Shape name="TuerL_pine_paint6" shapeId="293" nodeId="1032" materialIds="168" clipDistance="300" collision="false" castsShadows="true" receiveShadows="true" visibility="false" />
+                <Shape name="TRIORD_L" nodeId="1218" shapeId="592" materialIds="208 209" translation="0.9035 1.65 0.156" rotation="0.0000000 90.0000000 0" clipDistance="100" collision="false" castsShadows="false" receiveShadows="true" />
               </TransformGroup>
               <TransformGroup name="FW_TuerLInnen" nodeId="887" translation="-0.897 -0.3690001 -1.6810001" rotation="90 0 0">
                 <Shape name="TuerLInnen_lime" shapeId="496" nodeId="888" materialIds="198" clipDistance="300" collision="false" castsShadows="true" receiveShadows="true" />
@@ -1389,6 +1395,7 @@
                 <Shape name="TuerR_pine_paint4" shapeId="286" nodeId="1050" materialIds="166" clipDistance="300" collision="false" castsShadows="true" receiveShadows="true" visibility="false" />
                 <Shape name="TuerR_pine_paint5" shapeId="286" nodeId="1051" materialIds="167" clipDistance="300" collision="false" castsShadows="true" receiveShadows="true" visibility="false" />
                 <Shape name="TuerR_pine_paint6" shapeId="286" nodeId="1052" materialIds="168" clipDistance="300" collision="false" castsShadows="true" receiveShadows="true" visibility="false" />
+                <Shape name="TRIORD_R" nodeId="1219" shapeId="592" materialIds="208 209" translation="-0.9035 1.65 0.156" rotation="0.0000000 -90.0000000 0" clipDistance="100" collision="false" castsShadows="false" receiveShadows="true" />
               </TransformGroup>
               <TransformGroup name="FW_TuerRInnen" nodeId="883" translation="0.897 -0.3690001 -1.6810001" rotation="90 0 0">
                 <Shape name="TuerRInnen_lime" shapeId="493" nodeId="884" materialIds="198" clipDistance="300" collision="false" castsShadows="true" receiveShadows="true" />

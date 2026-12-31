@@ -1,4 +1,4 @@
-"""Lizard R3D-trac paint presets, with shared mesh resources and matched rims."""
+"""TRIORD R3D-trac paint presets, with shared mesh resources and matched rims."""
 import copy
 from xml.etree import ElementTree as ET
 

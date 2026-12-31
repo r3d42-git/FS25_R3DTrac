@@ -637,6 +637,7 @@ def check_feldwerk(app, candidate, mappings, require, report):
     # Feldwerk follows XML paths only. The LuaJIT test checks the actual
     # overlay path and UVs, and the archive check compares the atlas bytes.
     notices[f"Zusätzliche Datei ohne erkannten Verweis: {drive.HUD}"] = 1
+    notices[f"Zusätzliche Datei ohne erkannten Verweis: {identity.BRAND_ICON}"] = 1
     require(not (Counter(map(str, mod["warnings"])) - notices), "Feldwerk mod-check meldet unerwartete Warnungen")
 
     cases = report["faelle"] = []
@@ -646,7 +647,7 @@ def check_feldwerk(app, candidate, mappings, require, report):
             after = feldwerk(app, "vehicle", candidate, VEHICLE, "--appearance", "--nodes",
                             "--steps", str(STEPS), "--config", str(wheel), "--option", f"motor={motor}")
             case = f"Rad {wheel}, Motor {motor}"
-            require(after["name"] == "R3D-trac" and after["brand"] == "LIZARD"
+            require(after["name"] == "R3D-trac" and after["brand"] == "TRIORD"
                     and after["schema"]["vehicle_type"] == wipe.TYPE, f"{case}: Fahrzeugkennung")
             require(after["schema"]["mappings"] == mappings, f"{case}: XML- und Feldwerk-Zuordnungen")
             check_physics(after, wheel, case, require)
@@ -715,6 +716,9 @@ def main():
             desc = ET.fromstring(candidate.read("modDesc.xml"))
             require(b"R3D-trac 320" not in candidate.read("modDesc.xml"),
                     "Modtitel, Autoren oder Beschreibung enthalten noch den alten Namen")
+            brand, = desc.findall("brands/brand")
+            require(brand.get("image") == identity.BRAND_ICON and brand.get("name") == "TRIORD"
+                    and identity.BRAND_ICON in candidate_names, "TRIORD-Shoplogo fehlt")
             registration=ET.Element("modDesc")
             ET.SubElement(registration,"l10n")
             wipe.register(registration)
@@ -753,7 +757,7 @@ def main():
                         require(green == awd, f"Falsche Allradfarbe in HUD-Feld {cell}")
             for part in (wipe.SHADER,wipe.SCRIPT,drive.SCRIPT):
                 require(candidate.read(part)==Path(__file__).with_name(part).read_bytes(), "Abweichende Datei "+part)
-            require(desc.findtext("version") == sound.VERSION and desc.findtext("author") == "R3D42" and
+            require(desc.findtext("version") == identity.VERSION and desc.findtext("author") == "R3D42" and
                     all(s.encode() in candidate.read(sound.XML) for s in sound.AUTHOR.split(" / ")),
                     "Version oder Sound-Credits fehlen")
             require(desc.findtext("iconFilename")==identity.BADGE and after.findtext("storeData/image")==identity.SHOP,

@@ -27,7 +27,7 @@ def validate(archive):
         vehicle=ET.fromstring(package.read(check.VEHICLE))
         scene=ET.fromstring(package.read(check.SCENE))
     assert vehicle.findtext('storeData/name')==paint.NAME
-    assert vehicle.findtext('storeData/brand')=='LIZARD'
+    assert vehicle.findtext('storeData/brand')=='TRIORD'
     assert all(store.findtext('title/'+lang)==paint.NAME for lang in ('de','en'))
     for key,rgb,detail in [('thistle','0.649 0.642 0.506','metallicPaint'),
                            ('forest','0.0105 0.024 0.012','calibratedPaint'),
@@ -178,7 +178,7 @@ def validate(archive):
             for key in ('lime','pine'):
                 assert visible[part+'Innen_'+key] == visible[part+'_'+key]+'_dry'
         results.append([wheel,motor,index,rim])
-    return dict(name=paint.NAME,brand='LIZARD',sha256=check.digest(archive),cases=len(results),shop=defaults,
+    return dict(name=paint.NAME,brand='TRIORD',sha256=check.digest(archive),cases=len(results),shop=defaults,
                 columns=['wheel','motor','design4','rimColorExplicit'],selections=results)
 
 
