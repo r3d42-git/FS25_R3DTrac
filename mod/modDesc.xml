@@ -1,17 +1,51 @@
 <?xml version='1.0' encoding='utf-8'?>
 <modDesc descVersion="105">
   <author>R3D42</author>
-  <version>1.1.0.0</version>
+  <version>1.1.0.1</version>
   <title>
     <en>R3D-trac</en>
     <de>R3D-trac</de>
   </title>
   <description>
-    <en>TRIORD R3D-trac with four engine options and six paint schemes. 178, 210, 235 or 320 hp. 65 km/h.</en>
-    <de>TRIORD R3D-trac mit vier Motorvarianten und sechs Lackierungen. 178, 210, 235 oder 320 PS. 65 km/h.</de>
+    <de><![CDATA[TRIORD R3D-trac
+Shopkategorie: Mittelgroße Traktoren
+Preis: ab 118.500 €
+Leistung: 178, 210, 235 oder 320 PS
+Höchstgeschwindigkeit: 65 km/h
+Tank: 390 l Diesel und 45 l AdBlue
+
+Ausstattung
+Automatischer Allrad und zwei Differenzialsperren
+Vorderachslenkung, Allradlenkung und Hundegang
+Anzeige für Motorlast, Schlupf und Steigung
+Sechs Lackierungen ohne Aufpreis
+
+Einzelspieler auf PC und Mac
+Mehrspieler nicht getestet (deaktiviert)
+
+Motorsound
+OM366 · [FD] Vassili_K98 / Farming Dud's]]></de>
+    <en><![CDATA[TRIORD R3D-trac
+Shop category: Medium Tractors
+Price: from $118,500
+Power: 178, 210, 235 or 320 hp
+Top speed: 40 mph (65 km/h)
+Tanks: 390 l diesel and 45 l DEF
+
+Equipment
+Automatic 4WD and two differential locks
+Front-wheel steering, all-wheel steering and crab steering
+Display for engine load, wheel slip and slope
+Six paint schemes at no extra cost
+
+Single player on PC and Mac
+Multiplayer not tested (disabled)
+
+Engine sound credits
+OM366 · [FD] Vassili_K98 / Farming Dud's]]></en>
   </description>
   <iconFilename>mod_R3DTrac.dds</iconFilename>
-  <multiplayer supported="true" />
+  <multiplayer supported="false" />
   <brands>
     <brand name="TRIORD" title="TRIORD" image="brand_triord.dds" />
   </brands>

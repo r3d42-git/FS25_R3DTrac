@@ -91,11 +91,10 @@ def descriptor(folder):
         ET.SubElement(elem,'en').text=en
         ET.SubElement(elem,'de').text=de
     languages(ET.SubElement(desc,'title'),paint.NAME,paint.NAME)
-    languages(ET.SubElement(desc,'description'),
-              f'TRIORD {paint.NAME} mit vier Motorvarianten und sechs Lackierungen. 178, 210, 235 oder 320 PS. 65 km/h.',
-              f'TRIORD {paint.NAME} with four engine options and six paint schemes. 178, 210, 235 or 320 hp. 65 km/h.')
+    # Reuse the packaged description including the CDATA line breaks.
+    desc.append(ET.Comment("description"))
     ET.SubElement(desc,'iconFilename').text=identity.BADGE
-    ET.SubElement(desc,'multiplayer',supported='true')
+    ET.SubElement(desc,'multiplayer',supported='false')
     (folder/identity.BRAND_ICON).write_bytes((HERE.parents[1]/'mod'/identity.BRAND_ICON).read_bytes())
     ET.SubElement(ET.SubElement(desc,'brands'),'brand',name='TRIORD',title='TRIORD',image=identity.BRAND_ICON)
     ET.SubElement(ET.SubElement(desc,'storeItems'),'storeItem',xmlFilename=XML)
@@ -106,7 +105,11 @@ def descriptor(folder):
     wipe.register(desc)
     drive.register(desc)
     ET.indent(desc)
-    ET.ElementTree(desc).write(folder/'modDesc.xml',encoding='utf-8',xml_declaration=True)
+    from xml.dom.minidom import parse
+    with parse(str(HERE.parents[1]/'mod/modDesc.xml')) as document:
+        description, = document.getElementsByTagName('description')
+        xml = ET.tostring(desc, encoding='utf-8', xml_declaration=True)
+        (folder/'modDesc.xml').write_bytes(xml.replace(b'<!--description-->', description.toxml(encoding='utf-8')))
 
 
 def controls(root):

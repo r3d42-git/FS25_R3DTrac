@@ -19,7 +19,7 @@ Der R3D-trac verbindet eine kantige Mittelkabine und analoge Instrumente mit ein
 3. Starte LS25 und aktiviere **R3D-trac** bei der Modauswahl für deinen Spielstand.
 4. Öffne im Shop **Fahrzeuge → Mittelgroße Traktoren** und suche nach **TRIORD R3D-trac**.
 
-Antrieb, HUD und Sound sind enthalten. Du brauchst weder eine zusätzliche Fahrzeugmod noch ein DLC. Der Fahrzeugstand wurde im Einzelspieler erprobt. Eine Mehrspielerpartie wurde nicht geprüft.
+Antrieb, HUD und Sound sind enthalten. Du brauchst weder eine zusätzliche Fahrzeugmod noch ein DLC. Der Fahrzeugstand wurde im Einzelspieler erprobt. Der Mehrspielermodus ist ungeprüft und ab der lokalen Testfassung 1.1.0.1 deaktiviert.
 
 ## Bedienung
 

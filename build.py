@@ -44,6 +44,9 @@ def build(resources):
 
     xml = {k: ET.fromstring(v) for k, v in files.items() if k.endswith((".xml", ".i3d"))}
     desc = xml["modDesc.xml"]
+    multiplayer, = desc.findall("multiplayer")
+    if multiplayer.get("supported") != "false":
+        raise ValueError("R3D-trac is single-player only")
     brand, = desc.findall("brands/brand")
     if (desc.findtext("author") != "R3D42" or brand.get("name") != "TRIORD"
             or brand.get("title") != "TRIORD" or brand.get("image") != "brand_triord.dds"
