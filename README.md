@@ -1,8 +1,8 @@
 # TRIORD R3D-trac
 
-**Farming Simulator 25 · Windows und macOS · Version 1.1.0.0**
+**Farming Simulator 25 · Windows und macOS · Einzelspieler · Version 1.1.1.0**
 
-[Mod-ZIP herunterladen](https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.1.0/FS25_R3DTrac.zip) · [Bebilderte Anleitung (PDF)](docs/R3D-trac.pdf) · [Release v1.1.0](https://github.com/r3d42-git/FS25_R3DTrac/releases/tag/v1.1.0) · [Alle R3D-Mods für LS25](https://github.com/r3d42-git/R3D-FS25-Mods)
+[Mod-ZIP herunterladen](https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.1.1/FS25_R3DTrac.zip) · [Bebilderte Anleitung (PDF)](docs/R3D-trac.pdf) · [Release v1.1.1](https://github.com/r3d42-git/FS25_R3DTrac/releases/tag/v1.1.1) · [Alle R3D-Mods für LS25](https://github.com/r3d42-git/R3D-FS25-Mods)
 
 ![R3D-trac mit TRIORD-Schild unter dem Seitenfenster](docs/images/TRIORD.png)
 
@@ -14,12 +14,14 @@ Der R3D-trac verbindet eine kantige Mittelkabine und analoge Instrumente mit ein
 
 ## Installation
 
+Unter **Installiert** findest du jetzt Preis, Motorvarianten, Höchstgeschwindigkeit und Ausstattung.
+
 1. Lade unter [Releases](https://github.com/r3d42-git/FS25_R3DTrac/releases/latest) die Datei **FS25_R3DTrac.zip** herunter. Die von GitHub erzeugten Archive „Source code“ enthalten nur die Projektdateien.
 2. Beende das Spiel. Kopiere die ZIP **ungeöffnet** in den aktiven LS25-Ordner `mods`. Ersetze eine frühere gleichnamige Datei.
 3. Starte LS25 und aktiviere **R3D-trac** bei der Modauswahl für deinen Spielstand.
 4. Öffne im Shop **Fahrzeuge → Mittelgroße Traktoren** und suche nach **TRIORD R3D-trac**.
 
-Antrieb, HUD und Sound sind enthalten. Du brauchst weder eine zusätzliche Fahrzeugmod noch ein DLC. Der Fahrzeugstand wurde im Einzelspieler erprobt. Der Mehrspielermodus ist ungeprüft und ab der lokalen Testfassung 1.1.0.1 deaktiviert.
+Antrieb, HUD und Sound sind enthalten. Du brauchst weder eine zusätzliche Fahrzeugmod noch ein DLC. Der Fahrzeugstand wurde im Einzelspieler erprobt. Der Mehrspielermodus ist deaktiviert.
 
 ## Bedienung
 
@@ -99,7 +101,7 @@ Der eigene Quellcode von R3D42 steht unter der [GNU General Public License, Vers
 
 ## Für Entwickler
 
-Für den ZIP-Bau brauchst du Python ab 3.10 und die spielbare ZIP aus dem Release **v1.1.0** als Quelle für die integrierten Modell-, Textur- und Sounddateien. Bewahre die Eingabe außerhalb von `build/` auf.
+Für den ZIP-Bau brauchst du Python ab 3.10 und die spielbare ZIP aus dem Release **v1.1.1** als Quelle für die integrierten Modell-, Textur- und Sounddateien. Bewahre die Eingabe außerhalb von `build/` auf.
 
 ```sh
 python3 build.py /pfad/zur/FS25_R3DTrac.zip
